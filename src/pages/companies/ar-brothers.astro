@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import { getCompany } from "../../data/companies";
+
+const company = getCompany("ar-brothers")!;
+---
+
+<BaseLayout title={company.name} description={company.summary}>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-green">
+        Sister company
+      </p>
+      <h1 class="mt-2 font-display text-4xl text-navy md:text-5xl">{company.name}</h1>
+      <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-green">
+        {company.tagline}
+      </p>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{company.summary}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <SectionHeading
+      eyebrow="Focus"
+      title="Local manpower, delivered reliably"
+      subtitle="AR Brothers Limited supplies domestic manpower for businesses across Bangladesh — aligned with government-approved standards and the wider BGL group’s commitment to the right talent for the right role."
+    />
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+      {
+        [
+          "Local staffing for commercial and industrial operations",
+          "Screened candidates matched to role requirements",
+          "Coordination with BGL group recruitment expertise",
+          "Transparent process for employers and workers",
+        ].map((item) => (
+          <li class="border border-line bg-fog/50 px-4 py-3 text-sm text-ink">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-10">
+      <a
+        href="/companies/bgl-overseas"
+        class="text-sm font-semibold text-navy hover:underline"
+        >Also explore BGL Overseas →</a
+      >
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+      <ContactBlock compact />
+    </div>
+  </section>
+</BaseLayout>

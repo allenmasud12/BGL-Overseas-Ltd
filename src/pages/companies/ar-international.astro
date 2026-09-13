@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import { getCompany } from "../../data/companies";
+
+const company = getCompany("ar-international")!;
+---
+
+<BaseLayout title={company.name} description={company.summary}>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-green">
+        Sister company
+      </p>
+      <h1 class="mt-2 font-display text-4xl text-navy md:text-5xl">{company.name}</h1>
+      <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-green">
+        {company.tagline}
+      </p>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{company.summary}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <SectionHeading
+      eyebrow="Mission"
+      title="Foundation for a brighter future"
+      subtitle="AR International advances opportunity and development — supporting pathways that help people build stronger futures through the BGL group network."
+    />
+    <div class="mt-8 max-w-3xl space-y-4 text-muted leading-relaxed">
+      <p>
+        As part of the BGL group, AR International reflects our belief that
+        every ambition deserves a fair chance — whether through employment,
+        skills, or community-focused initiatives.
+      </p>
+      <p>
+        Reach our Dhaka offices to discuss partnership and program opportunities
+        aligned with this foundation brand.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+      <ContactBlock compact />
+    </div>
+  </section>
+</BaseLayout>

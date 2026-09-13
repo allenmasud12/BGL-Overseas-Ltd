@@ -1,0 +1,59 @@
+---
+import { site, offices } from "../data/contacts";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const wa = "https://wa.me/8801971947525";
+---
+
+<div class:list={["grid gap-6", !compact && "md:grid-cols-2"]}>
+  <div class="space-y-4">
+    <h3 class="text-lg font-bold text-navy">Reach us</h3>
+    <ul class="space-y-2 text-sm text-muted">
+      <li>
+        Email:
+        <a class="font-semibold text-navy hover:underline" href={`mailto:${site.email}`}
+          >{site.email}</a
+        >
+      </li>
+      <li>Phone: {site.phones.join(" · ")}</li>
+      <li>
+        <a class="font-semibold text-navy hover:underline" href={site.facebook} target="_blank" rel="noopener"
+          >Facebook page</a
+        >
+      </li>
+    </ul>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <a
+        href={`mailto:${site.email}`}
+        class="inline-flex rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-dark"
+        >Email us</a
+      >
+      <a
+        href={wa}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex rounded-md bg-green px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-dark"
+        >WhatsApp</a
+      >
+    </div>
+  </div>
+  {
+    !compact && (
+      <div class="space-y-3">
+        <h3 class="text-lg font-bold text-navy">Office locations</h3>
+        <ul class="space-y-3 text-sm text-muted">
+          {offices.map((o) => (
+            <li>
+              <p class="font-semibold text-ink">{o.name}</p>
+              <p>{o.address}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>

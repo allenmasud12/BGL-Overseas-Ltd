@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { galleryImages } from "../data/services";
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Success history gallery — BGL Overseas workforce, teams, and milestones from our business profile."
+>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <SectionHeading
+        eyebrow="Success history"
+        title="Moments that prove our scale"
+        subtitle="Uniformed teams, site visits, and successful deployments — a visual record of BGL Overseas at work."
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {
+        galleryImages.map((src, i) => (
+          <figure class="overflow-hidden border border-line bg-fog">
+            <img
+              src={src}
+              alt={`BGL success history panel ${i + 1}`}
+              class="w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

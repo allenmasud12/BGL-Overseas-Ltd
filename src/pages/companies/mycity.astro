@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import { getCompany } from "../../data/companies";
+
+const company = getCompany("mycity")!;
+---
+
+<BaseLayout title={company.name} description={company.summary}>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-green">
+        Sister company
+      </p>
+      <h1 class="mt-2 font-display text-4xl text-navy md:text-5xl">{company.name}</h1>
+      <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-green">
+        {company.tagline}
+      </p>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{company.summary}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <SectionHeading
+      eyebrow="Group brand"
+      title="Part of the BGL ecosystem"
+      subtitle="MyCity is featured among the group companies in our business profile. Public service details will expand as the brand’s offerings are published."
+    />
+    <p class="mt-6 max-w-2xl text-muted leading-relaxed">
+      Meanwhile, explore BGL Overseas for recruiting, Study Way for higher study,
+      and Dhaka Travels for travel services — or contact us for group-level
+      inquiries.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/companies"
+        class="rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+        >All companies</a
+      >
+      <a
+        href="/contact"
+        class="rounded-md border border-line px-5 py-3 text-sm font-semibold text-navy hover:bg-fog"
+        >Contact</a
+      >
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+      <ContactBlock compact />
+    </div>
+  </section>
+</BaseLayout>

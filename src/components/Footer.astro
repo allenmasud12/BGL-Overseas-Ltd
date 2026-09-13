@@ -1,0 +1,72 @@
+---
+import { site, offices } from "../data/contacts";
+import { companies } from "../data/companies";
+---
+
+<footer class="mt-auto bg-navy-dark text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-12 md:px-6">
+    <div class="md:col-span-4">
+      <div class="mb-4 inline-grid h-12 w-12 place-items-center rounded-md bg-navy text-white">
+        <span class="text-sm font-extrabold">BGL</span>
+      </div>
+      <p class="font-display text-2xl text-white/95">{site.groupName}</p>
+      <p class="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
+        {site.tagline} Government-approved recruiting (BMET {site.license}) with
+        sister brands in manpower, travel, and education.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-white/10 px-3 py-1">BMET {site.license}</span>
+        <span class="rounded-full bg-white/10 px-3 py-1">BAIRA</span>
+        <span class="rounded-full bg-white/10 px-3 py-1">ATAB · IATA</span>
+      </div>
+    </div>
+
+    <div class="md:col-span-3">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-green">Companies</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/75">
+        {
+          companies.map((c) => (
+            <li>
+              <a class="hover:text-white" href={c.href}>
+                {c.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="md:col-span-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-green">Offices</h2>
+      <ul class="mt-4 space-y-3 text-sm text-white/75">
+        {
+          offices.map((o) => (
+            <li>
+              <p class="font-semibold text-white/95">{o.name}</p>
+              <p class="mt-0.5 leading-relaxed">{o.address}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 space-y-1 text-sm text-white/80">
+        <p>
+          <a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <p>{site.phones.join(" · ")}</p>
+        <p>
+          <a class="hover:text-white" href={site.facebook} target="_blank" rel="noopener"
+            >Facebook</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between md:px-6"
+    >
+      <p>© {new Date().getFullYear()} BGL Overseas Ltd. All rights reserved.</p>
+      <p>{site.slogan}</p>
+    </div>
+  </div>
+</footer>

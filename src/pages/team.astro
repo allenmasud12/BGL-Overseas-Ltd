@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { teamContacts, site } from "../data/contacts";
+---
+
+<BaseLayout
+  title="Our Team"
+  description="Meet the BGL Overseas team and emergency contact directory for key designations."
+>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <SectionHeading
+        eyebrow="People"
+        title="Our BGL team"
+        subtitle="Professionals across operations, HR, legal, sales, marketing, and IT — ready to support employers and candidates."
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <div class="overflow-hidden border border-line">
+      <img
+        src="/images/team/team-page.jpg"
+        alt="BGL Overseas Ltd. team"
+        class="w-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-3xl text-navy">Emergency contacts</h2>
+      <p class="mt-2 text-sm text-muted">
+        Phone: {site.phones.join(", ")} · Email:
+        <a class="font-semibold text-navy hover:underline" href={`mailto:${site.email}`}
+          >{site.email}</a
+        >
+      </p>
+      <div class="mt-6 overflow-x-auto border border-line">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-navy text-white">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Designation</th>
+              <th class="px-4 py-3 font-semibold">Phone</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              teamContacts.map((row, i) => (
+                <tr class:list={[i % 2 === 0 ? "bg-white" : "bg-fog"]}>
+                  <td class="px-4 py-3 text-ink">{row.designation}</td>
+                  <td class="px-4 py-3 font-medium text-navy">
+                    <a href={`tel:${row.phone.replace(/\s/g, "")}`}>{row.phone}</a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

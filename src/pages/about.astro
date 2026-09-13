@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import StatStrip from "../components/StatStrip.astro";
+import { site } from "../data/contacts";
+---
+
+<BaseLayout
+  title="About"
+  description="About BGL Overseas Ltd. and the BGL group — BMET RL-2017 licensed recruiting, sister brands, and a vision for trusted global workforce connections."
+>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <SectionHeading
+        eyebrow="About the group"
+        title="Building futures across borders"
+        subtitle={site.tagline}
+      />
+    </div>
+  </section>
+
+  <StatStrip />
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl text-navy">BGL Overseas Ltd.</h2>
+        <p class="mt-4 text-muted leading-relaxed">
+          BGL Overseas Ltd. is a trusted, government-approved recruiting agency
+          in Bangladesh, licensed under BMET ({site.license}) and a member of
+          BAIRA. We connect Bangladeshi job seekers with career opportunities in
+          the Middle East and Asia across skilled, semi-skilled, and unskilled
+          roles.
+        </p>
+        <p class="mt-4 text-muted leading-relaxed">
+          From roots in Dhaka Travels And Trader's (2015) to a multi-office
+          group with an expanding footprint in Riyadh, we deliver manpower
+          supply, contracting, air ticketing, domestic staffing, education
+          consultancy, and related solutions.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-3xl text-navy">Our vision</h2>
+        <p class="mt-4 text-muted leading-relaxed">
+          To become a leading and trusted recruiting agency in Bangladesh and
+          beyond — expanding global presence with integrity, quality, and social
+          responsibility while empowering professionals and driving sustainable
+          economic growth.
+        </p>
+        <p class="mt-4 text-muted leading-relaxed">
+          The group includes AR Brothers Limited, AR International, Study Way,
+          Dhaka Travels & Traders, eCommerce, and MyCity — each extending how we
+          serve employers, workers, students, and travellers.
+        </p>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a
+        href="/leadership"
+        class="rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+        >Leadership</a
+      >
+      <a
+        href="/companies"
+        class="rounded-md border border-line px-5 py-3 text-sm font-semibold text-navy hover:bg-fog"
+        >Companies</a
+      >
+    </div>
+  </section>
+</BaseLayout>

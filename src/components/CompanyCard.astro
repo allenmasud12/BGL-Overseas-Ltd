@@ -1,0 +1,33 @@
+---
+import type { Company } from "../data/companies";
+
+interface Props {
+  company: Company;
+}
+
+const { company } = Astro.props;
+---
+
+<a
+  href={company.href}
+  class="group block border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[0_12px_40px_-20px_rgba(26,67,141,0.35)]"
+>
+  <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-navy text-white">
+    <span class="text-[10px] font-extrabold leading-tight text-center px-1">
+      {company.name.split(" ")[0].slice(0, 4).toUpperCase()}
+    </span>
+  </div>
+  <h3 class="text-lg font-bold text-navy group-hover:text-navy-light">
+    {company.name}
+  </h3>
+  <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-green">
+    {company.tagline}
+  </p>
+  <p class="mt-3 text-sm leading-relaxed text-muted">{company.summary}</p>
+  <span
+    class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-navy"
+  >
+    Learn more
+    <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
+  </span>
+</a>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CompanyCard from "../../components/CompanyCard.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { companies } from "../../data/companies";
+---
+
+<BaseLayout
+  title="Our Companies"
+  description="Explore BGL Overseas Ltd. and sister companies — AR Brothers, AR International, Study Way, Dhaka Travels, eCommerce, and MyCity."
+>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <SectionHeading
+        eyebrow="Group portal"
+        title="Our companies"
+        subtitle="Each brand serves a distinct need — overseas and local manpower, education, travel, and emerging ventures — under one trusted group."
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {companies.map((company) => <CompanyCard company={company} />)}
+    </div>
+  </section>
+</BaseLayout>

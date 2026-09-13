@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CompanyCard from "../components/CompanyCard.astro";
+import StatStrip from "../components/StatStrip.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { companies } from "../data/companies";
+import { site } from "../data/contacts";
+---
+
+<BaseLayout
+  title="BGL Group | Manpower, Travel & Education"
+  description="BGL Overseas Ltd. (RL-2017) and sister companies — government-approved recruiting, local manpower, travel, and study abroad from Bangladesh."
+>
+  <section class="relative isolate min-h-[88vh] overflow-hidden bg-navy-dark text-white">
+    <img
+      src="/images/hero/cover.jpg"
+      alt=""
+      class="hero-fade absolute inset-0 h-full w-full object-cover opacity-45"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/85 to-navy-dark/40"
+    >
+    </div>
+    <div
+      class="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 md:px-6 md:pb-20"
+    >
+      <div class="hero-rise max-w-2xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-green">
+          BMET {site.license} · BAIRA · Group of companies
+        </p>
+        <h1 class="font-display text-5xl leading-[1.05] md:text-7xl">
+          BGL Overseas Ltd.
+        </h1>
+        <p class="mt-5 max-w-xl text-lg text-white/80 md:text-xl">
+          {site.tagline}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/companies/bgl-overseas"
+            class="rounded-md bg-green px-5 py-3 text-sm font-semibold text-white hover:bg-green-dark"
+            >Explore BGL Overseas</a
+          >
+          <a
+            href="/contact"
+            class="rounded-md border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur hover:bg-white/10"
+            >Contact offices</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StatStrip />
+
+  <section class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
+    <SectionHeading
+      eyebrow="Our companies"
+      title="One group. Seven brands."
+      subtitle="From overseas recruitment to local manpower, travel, and higher study — explore every company under the BGL group."
+    />
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {companies.map((company) => <CompanyCard company={company} />)}
+    </div>
+  </section>
+
+  <section class="bg-fog">
+    <div
+      class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-6 md:py-20"
+    >
+      <div>
+        <SectionHeading
+          eyebrow="Why partners choose us"
+          title={site.slogan}
+          subtitle="Placing the right person in the right position at the right time — with transparency, competitive cost, and long-term trust."
+        />
+        <ul class="mt-8 space-y-3 text-sm text-muted">
+          <li class="flex gap-3">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green"></span>
+            Government-approved recruiting under BMET RL-2017
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green"></span>
+            7,500+ workers placed across Middle East and Asia
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green"></span>
+            Five offices across Bangladesh with growing KSA presence
+          </li>
+        </ul>
+        <a
+          href="/services"
+          class="mt-8 inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+          >View services</a
+        >
+      </div>
+      <div class="overflow-hidden rounded-sm">
+        <img
+          src="/images/hero/vision.jpg"
+          alt="BGL vision — global workforce across industries"
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

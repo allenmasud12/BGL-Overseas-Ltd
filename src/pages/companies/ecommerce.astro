@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import { getCompany } from "../../data/companies";
+
+const company = getCompany("ecommerce")!;
+---
+
+<BaseLayout title={company.name} description={company.summary}>
+  <section class="border-b border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-green">
+        Sister company
+      </p>
+      <h1 class="mt-2 font-display text-4xl text-navy md:text-5xl">{company.name}</h1>
+      <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-green">
+        {company.tagline}
+      </p>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{company.summary}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+    <SectionHeading
+      eyebrow="Coming soon"
+      title="Building digital commerce capability"
+      subtitle="This brand appears in the BGL group profile as an emerging eCommerce venture. Detailed public offerings will be published as the business expands."
+    />
+    <p class="mt-6 max-w-2xl text-muted leading-relaxed">
+      For partnership or group inquiries today, contact BGL Overseas Ltd. through
+      our offices — we will route your message to the right team.
+    </p>
+    <a
+      href="/contact"
+      class="mt-8 inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+      >Contact the group</a
+    >
+  </section>
+
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:px-6">
+      <ContactBlock compact />
+    </div>
+  </section>
+</BaseLayout>
