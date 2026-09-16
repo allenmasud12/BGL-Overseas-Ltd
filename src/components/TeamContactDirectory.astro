@@ -1,0 +1,58 @@
+---
+import { teamContacts, site } from "../data/contacts";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "BGL Team Emergency Contact" } = Astro.props;
+---
+
+<section class="bg-navy">
+  <div class="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-16">
+    <h2 class="text-center font-display text-2xl text-white md:text-3xl">
+      {title}
+    </h2>
+    <p class="mt-3 text-center text-sm text-white/70">
+      Phone: {site.phones.join(" · ")} ·
+      <a class="font-semibold text-white hover:underline" href={`mailto:${site.email}`}
+        >{site.email}</a
+      >
+    </p>
+
+    <div class="mt-8 overflow-hidden rounded-2xl bg-white shadow-lg">
+      <div class="grid grid-cols-2 gap-3 border-b border-line px-4 pb-4 pt-5 sm:px-6">
+        <div
+          class="rounded-full bg-navy px-4 py-2 text-center text-sm font-semibold text-white"
+        >
+          Designation
+        </div>
+        <div
+          class="rounded-full bg-navy px-4 py-2 text-center text-sm font-semibold text-white"
+        >
+          Phone
+        </div>
+      </div>
+      <ul>
+        {
+          teamContacts.map((row, i) => (
+            <li
+              class:list={[
+                "grid grid-cols-2 items-center gap-3 px-4 py-3.5 text-sm sm:px-6",
+                i < teamContacts.length - 1 && "border-b border-line",
+              ]}
+            >
+              <span class="font-medium text-ink">{row.designation}</span>
+              <a
+                class="font-semibold text-navy hover:underline"
+                href={`tel:${row.phone.replace(/\s/g, "")}`}
+              >
+                {row.phone}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

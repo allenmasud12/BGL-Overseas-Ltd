@@ -81,7 +81,7 @@ export const leadership = [
     phone: "+880 1971-947525",
     phoneAlt: "+880 1616-766680",
     email: "saju1604@gmail.com",
-    image: "/images/leadership/shahjahan-saju.jpg",
+    image: "/images/leadership/shahjahan-saju.png",
     signature: undefined as string | undefined,
     banner: undefined as string | undefined,
     bio: [

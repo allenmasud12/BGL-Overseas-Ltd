@@ -1,76 +1,99 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { teamContacts, site } from "../data/contacts";
-import { teamImages } from "../data/services";
+import TeamContactDirectory from "../components/TeamContactDirectory.astro";
+import { teamMembers } from "../data/team";
+
+const featured = teamMembers.find((m) => m.featured);
+const members = teamMembers.filter((m) => !m.featured);
 ---
 
 <BaseLayout
-  title="Our Team"
-  description="Meet the BGL Overseas team and emergency contact directory for key designations."
+  title="Team"
+  description="Meet the BGL Overseas Ltd. team — leadership and staff dedicated to compliance, transparency, and reliable service."
 >
   <section class="border-b border-line bg-fog">
     <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
       <SectionHeading
-        eyebrow="People"
-        title="Our BGL team"
-        subtitle="Professionals across operations, HR, legal, sales, marketing, and IT — ready to support employers and candidates."
+        eyebrow="Team"
+        title="Meet our people"
+        subtitle="The professionals behind BGL Overseas Ltd. — committed to compliance, transparency, and reliable service."
       />
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6">
-    <div class="overflow-hidden border border-line">
+  <section class="border-b border-line bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-12">
       <img
-        src={teamImages[0]}
-        alt="BGL Overseas Ltd. team"
+        src="/images/team/team-group.jpg"
+        alt="BGL Overseas Ltd. team group photo"
         class="w-full object-cover"
-        loading="lazy"
+        loading="eager"
       />
     </div>
-    <div class="mt-4 grid gap-3 sm:grid-cols-3">
+  </section>
+
+  {
+    featured && (
+      <section class="border-b border-line bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+          <p class="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-green">
+            Leadership
+          </p>
+          <article class="grid items-center gap-8 md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr]">
+            <div class="overflow-hidden bg-fog">
+              <img
+                src={featured.image}
+                alt={featured.name}
+                class="aspect-square w-full object-cover object-top"
+                loading="eager"
+              />
+            </div>
+            <div>
+              <h2 class="font-display text-3xl text-navy md:text-4xl">
+                {featured.name}
+              </h2>
+              <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-green">
+                {featured.title}
+              </p>
+              {featured.bio && (
+                <p class="mt-4 max-w-xl text-base leading-relaxed text-muted">
+                  {featured.bio}
+                </p>
+              )}
+              <a
+                href="/leadership"
+                class="mt-6 inline-flex text-sm font-semibold text-navy hover:underline"
+              >
+                Full leadership profiles →
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {
-        teamImages.slice(1).map((src, i) => (
-          <img
-            src={src}
-            alt={`BGL team training ${i + 1}`}
-            class="aspect-video w-full border border-line object-cover"
-            loading="lazy"
-          />
+        members.map((member) => (
+          <article class="group text-center">
+            <div class="overflow-hidden bg-fog">
+              <img
+                src={member.image}
+                alt={member.name}
+                class="aspect-square w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 text-base font-bold text-navy">{member.name}</h3>
+            <p class="mt-1 text-sm text-muted">{member.title}</p>
+          </article>
         ))
       }
     </div>
-
-    <div class="mt-12">
-      <h2 class="font-display text-3xl text-navy">Emergency contacts</h2>
-      <p class="mt-2 text-sm text-muted">
-        Phone: {site.phones.join(", ")} · Email:
-        <a class="font-semibold text-navy hover:underline" href={`mailto:${site.email}`}
-          >{site.email}</a
-        >
-      </p>
-      <div class="mt-6 overflow-x-auto border border-line">
-        <table class="min-w-full text-left text-sm">
-          <thead class="bg-navy text-white">
-            <tr>
-              <th class="px-4 py-3 font-semibold">Designation</th>
-              <th class="px-4 py-3 font-semibold">Phone</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              teamContacts.map((row, i) => (
-                <tr class:list={[i % 2 === 0 ? "bg-white" : "bg-fog"]}>
-                  <td class="px-4 py-3 text-ink">{row.designation}</td>
-                  <td class="px-4 py-3 font-medium text-navy">
-                    <a href={`tel:${row.phone.replace(/\s/g, "")}`}>{row.phone}</a>
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
   </section>
+
+  <TeamContactDirectory />
 </BaseLayout>

@@ -118,7 +118,7 @@ export const clients = [
   { name: "Client 14", logo: "/images/clients/client-14.jpg" },
 ];
 
-export const galleryImages = Array.from({ length: 37 }, (_, i) => {
+export const galleryImages = Array.from({ length: 36 }, (_, i) => {
   const n = String(i + 1).padStart(2, "0");
   return `/images/gallery/success-${n}.jpg`;
 });
