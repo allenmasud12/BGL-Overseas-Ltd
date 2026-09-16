@@ -1,12 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { coreServices, jobCategories, industries } from "../data/services";
+import { coreServices, jobCategories, industries, ksaImages } from "../data/services";
 ---
 
 <BaseLayout
   title="Services"
-  description="BGL Overseas services — overseas deployment, domestic manpower, visas, education consultancy, and job categories across construction, retail, and hospitality."
+  description="BGL Overseas services — overseas deployment, domestic manpower, visas, education consultancy, and job categories."
 >
   <section class="border-b border-line bg-fog">
     <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
@@ -46,6 +46,18 @@ import { coreServices, jobCategories, industries } from "../data/services";
           ))
         }
       </div>
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+        {
+          ksaImages.map((src, i) => (
+            <img
+              src={src}
+              alt={`Construction and contracting site ${i + 1}`}
+              class="aspect-[4/3] w-full border border-line object-cover"
+              loading="lazy"
+            />
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -65,25 +77,27 @@ import { coreServices, jobCategories, industries } from "../data/services";
       <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {
           jobCategories.map((cat) => (
-            <div class="border border-line p-5">
-              <h3 class="rounded-md bg-navy px-3 py-2 text-sm font-bold text-white">
-                {cat.title}
-              </h3>
-              <ul class="mt-4 space-y-1.5 text-sm text-muted">
-                {cat.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
+            <div class="overflow-hidden border border-line">
+              <img
+                src={cat.image}
+                alt={cat.title}
+                class="aspect-[16/10] w-full object-cover"
+                loading="lazy"
+              />
+              <div class="p-5">
+                <h3 class="rounded-md bg-navy px-3 py-2 text-sm font-bold text-white">
+                  {cat.title}
+                </h3>
+                <ul class="mt-4 space-y-1.5 text-sm text-muted">
+                  {cat.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))
         }
       </div>
-      <img
-        src="/images/brands/categories.jpg"
-        alt="Categories overview from BGL business profile"
-        class="mt-10 w-full border border-line object-cover"
-        loading="lazy"
-      />
     </div>
   </section>
 </BaseLayout>

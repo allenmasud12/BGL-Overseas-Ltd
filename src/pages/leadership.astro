@@ -28,12 +28,30 @@ import { leadership } from "../data/contacts";
           ]}
         >
           <div class="overflow-hidden border border-line bg-fog">
-            <img
-              src={person.image}
-              alt={`${person.name}, ${person.title}`}
-              class="h-full w-full object-cover object-top"
-              loading="lazy"
-            />
+            {person.banner && (
+              <img
+                src={person.banner}
+                alt=""
+                class="h-28 w-full object-cover"
+                loading="lazy"
+              />
+            )}
+            <div class="flex flex-col items-center gap-4 p-6">
+              <img
+                src={person.image}
+                alt={`${person.name}, ${person.title}`}
+                class="h-48 w-48 rounded-full object-cover object-top ring-4 ring-navy/10"
+                loading="lazy"
+              />
+              {person.signature && (
+                <img
+                  src={person.signature}
+                  alt={`${person.name} signature`}
+                  class="h-12 w-auto object-contain opacity-80"
+                  loading="lazy"
+                />
+              )}
+            </div>
           </div>
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-green">
@@ -45,13 +63,19 @@ import { leadership } from "../data/contacts";
             <p class="mt-1 text-sm font-semibold text-muted">{person.company}</p>
             <ul class="mt-4 space-y-1 text-sm text-muted">
               <li>
-                <a class="font-semibold text-navy hover:underline" href={`tel:${person.phone.replace(/\s/g, "")}`}>
+                <a
+                  class="font-semibold text-navy hover:underline"
+                  href={`tel:${person.phone.replace(/\s/g, "")}`}
+                >
                   {person.phone}
                 </a>
               </li>
               {person.phoneAlt && <li>{person.phoneAlt}</li>}
               <li>
-                <a class="font-semibold text-navy hover:underline" href={`mailto:${person.email}`}>
+                <a
+                  class="font-semibold text-navy hover:underline"
+                  href={`mailto:${person.email}`}
+                >
                   {person.email}
                 </a>
               </li>

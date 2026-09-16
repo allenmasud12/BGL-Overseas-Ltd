@@ -2,23 +2,31 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import ContactBlock from "../../components/ContactBlock.astro";
-import { coreServices, industries, jobCategories } from "../../data/services";
+import { coreServices, industries, jobCategories, ksaImages } from "../../data/services";
 import { site } from "../../data/contacts";
+import { getCompany } from "../../data/companies";
+
+const company = getCompany("bgl-overseas")!;
 ---
 
 <BaseLayout
   title="BGL Overseas Ltd. (RL-2017)"
   description="Government-approved recruiting agency licensed under BMET RL-2017. Manpower supply to the Middle East and Asia — construction, hospitality, retail, and more."
-  image="/images/hero/ksa-construction.jpg"
+  image="/images/ksa/site-1.jpg"
 >
   <section class="relative isolate overflow-hidden bg-navy-dark text-white">
     <img
-      src="/images/hero/ksa-construction.jpg"
+      src="/images/ksa/site-1.jpg"
       alt=""
       class="absolute inset-0 h-full w-full object-cover opacity-35"
     />
     <div class="absolute inset-0 bg-navy-dark/75"></div>
     <div class="relative mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
+      <img
+        src={company.logo}
+        alt="BGL Overseas Ltd."
+        class="mb-6 h-16 w-auto rounded-md bg-white p-2 object-contain"
+      />
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-green">
         Primary company · BMET {site.license}
       </p>
@@ -84,6 +92,18 @@ import { site } from "../../data/contacts";
         ))
       }
     </div>
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      {
+        ksaImages.map((src, i) => (
+          <img
+            src={src}
+            alt={`KSA construction site ${i + 1}`}
+            class="aspect-[4/3] w-full border border-line object-cover"
+            loading="lazy"
+          />
+        ))
+      }
+    </div>
   </section>
 
   <section class="border-y border-line bg-white">
@@ -146,15 +166,23 @@ import { site } from "../../data/contacts";
     <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
         jobCategories.map((cat) => (
-          <div class="border border-line p-5">
-            <h3 class="rounded-md bg-navy px-3 py-2 text-sm font-bold text-white">
-              {cat.title}
-            </h3>
-            <ul class="mt-4 space-y-1.5 text-sm text-muted">
-              {cat.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+          <div class="overflow-hidden border border-line">
+            <img
+              src={cat.image}
+              alt={cat.title}
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+            <div class="p-5">
+              <h3 class="rounded-md bg-navy px-3 py-2 text-sm font-bold text-white">
+                {cat.title}
+              </h3>
+              <ul class="mt-4 space-y-1.5 text-sm text-muted">
+                {cat.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         ))
       }

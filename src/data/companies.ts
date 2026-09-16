@@ -4,6 +4,7 @@ export type Company = {
   tagline: string;
   summary: string;
   href: string;
+  logo: string;
   accent?: string;
   featured?: boolean;
 };
@@ -16,6 +17,7 @@ export const companies: Company[] = [
     summary:
       "Trusted BMET-licensed recruiting agency connecting Bangladeshi talent with careers across the Middle East and Asia.",
     href: "/companies/bgl-overseas",
+    logo: "/images/logos/bgl-overseas.png",
     featured: true,
   },
   {
@@ -25,6 +27,7 @@ export const companies: Company[] = [
     summary:
       "Government-approved local manpower supply company supporting domestic staffing needs across Bangladesh.",
     href: "/companies/ar-brothers",
+    logo: "/images/logos/ar-brothers.png",
   },
   {
     slug: "ar-international",
@@ -33,6 +36,7 @@ export const companies: Company[] = [
     summary:
       "A foundation-focused brand dedicated to opportunity, development, and long-term community impact.",
     href: "/companies/ar-international",
+    logo: "/images/logos/ar-international.png",
   },
   {
     slug: "study-way",
@@ -41,6 +45,7 @@ export const companies: Company[] = [
     summary:
       "Government-authenticated higher study services helping students pursue education abroad with clarity and care.",
     href: "/companies/study-way",
+    logo: "/images/logos/study-way.png",
   },
   {
     slug: "dhaka-travels",
@@ -49,6 +54,7 @@ export const companies: Company[] = [
     summary:
       "ATAB and IATA-aligned travel services for ticketing, journeys, and trusted travel support.",
     href: "/companies/dhaka-travels",
+    logo: "/images/logos/dhaka-travels.png",
   },
   {
     slug: "ecommerce",
@@ -57,6 +63,7 @@ export const companies: Company[] = [
     summary:
       "An emerging eCommerce venture within the BGL group — building digital commerce capabilities for the future.",
     href: "/companies/ecommerce",
+    logo: "/images/logos/ecommerce.png",
   },
   {
     slug: "mycity",
@@ -65,9 +72,16 @@ export const companies: Company[] = [
     summary:
       "A sister brand in the BGL group ecosystem, extending the group’s presence beyond recruitment and travel.",
     href: "/companies/mycity",
+    logo: "/images/logos/mycity.png",
   },
 ];
 
 export function getCompany(slug: string) {
   return companies.find((c) => c.slug === slug);
 }
+
+export const badges = [
+  { name: "ATAB", src: "/images/badges/atab.png" },
+  { name: "IATA", src: "/images/badges/iata.png" },
+  { name: "BAIRA", src: "/images/badges/baira.png" },
+];

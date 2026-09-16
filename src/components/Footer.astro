@@ -1,23 +1,32 @@
 ---
 import { site, offices } from "../data/contacts";
-import { companies } from "../data/companies";
+import { companies, badges } from "../data/companies";
 ---
 
 <footer class="mt-auto bg-navy-dark text-white">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-12 md:px-6">
     <div class="md:col-span-4">
-      <div class="mb-4 inline-grid h-12 w-12 place-items-center rounded-md bg-navy text-white">
-        <span class="text-sm font-extrabold">BGL</span>
-      </div>
+      <img
+        src={site.logo}
+        alt="BGL Overseas Ltd."
+        class="mb-4 h-14 w-auto rounded-md bg-white p-2 object-contain"
+      />
       <p class="font-display text-2xl text-white/95">{site.groupName}</p>
       <p class="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
         {site.tagline} Government-approved recruiting (BMET {site.license}) with
         sister brands in manpower, travel, and education.
       </p>
-      <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
-        <span class="rounded-full bg-white/10 px-3 py-1">BMET {site.license}</span>
-        <span class="rounded-full bg-white/10 px-3 py-1">BAIRA</span>
-        <span class="rounded-full bg-white/10 px-3 py-1">ATAB · IATA</span>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        {
+          badges.map((b) => (
+            <img
+              src={b.src}
+              alt={b.name}
+              class="h-10 w-auto rounded bg-white/95 p-1 object-contain"
+              loading="lazy"
+            />
+          ))
+        }
       </div>
     </div>
 
@@ -48,16 +57,24 @@ import { companies } from "../data/companies";
           ))
         }
       </ul>
-      <div class="mt-6 space-y-1 text-sm text-white/80">
-        <p>
-          <a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-        <p>{site.phones.join(" · ")}</p>
-        <p>
-          <a class="hover:text-white" href={site.facebook} target="_blank" rel="noopener"
-            >Facebook</a
-          >
-        </p>
+      <div class="mt-6 flex flex-wrap items-end gap-6">
+        <div class="space-y-1 text-sm text-white/80">
+          <p>
+            <a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <p>{site.phones.join(" · ")}</p>
+          <p>
+            <a class="hover:text-white" href={site.facebook} target="_blank" rel="noopener"
+              >Facebook</a
+            >
+          </p>
+        </div>
+        <img
+          src={site.qr}
+          alt="Website QR code"
+          class="h-24 w-24 rounded bg-white p-1 object-contain"
+          loading="lazy"
+        />
       </div>
     </div>
   </div>

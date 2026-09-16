@@ -1,0 +1,106 @@
+---
+interface Props {
+  images?: string[];
+  intervalMs?: number;
+}
+
+const {
+  images = [
+    "/images/hero/cover-1.jpg",
+    "/images/hero/cover-2.jpg",
+    "/images/hero/cover-3.jpg",
+    "/images/hero/cover-4.jpg",
+    "/images/hero/cover-6.jpg",
+    "/images/hero/cover-7.jpg",
+  ],
+  intervalMs = 5000,
+} = Astro.props;
+---
+
+<section
+  class="hero-slider relative isolate min-h-[88vh] overflow-hidden bg-navy-dark text-white"
+  data-interval={intervalMs}
+>
+  <!-- Layer 0: slides — keep bright so background readable -->
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    {
+      images.map((src, i) => (
+        <img
+          src={src}
+          alt=""
+          data-slide={i}
+          class:list={[
+            "absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000 ease-in-out",
+            i === 0 && "is-active opacity-100",
+          ]}
+          loading={i === 0 ? "eager" : "lazy"}
+        />
+      ))
+    }
+  </div>
+
+  <!-- Light left fade only — text readable, image still clear -->
+  <div
+    class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-navy-dark/75 via-navy-dark/35 to-transparent"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-t from-navy-dark/50 to-transparent"
+  >
+  </div>
+
+  <!-- Text + CTAs -->
+  <div
+    class="relative z-[2] mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 md:px-6 md:pb-20"
+  >
+    <slot />
+  </div>
+</section>
+
+<script>
+  function initHeroSliders() {
+    document.querySelectorAll<HTMLElement>(".hero-slider").forEach((root) => {
+      if (root.dataset.ready === "1") return;
+      root.dataset.ready = "1";
+
+      const slides = Array.from(
+        root.querySelectorAll<HTMLImageElement>("img[data-slide]"),
+      );
+      if (slides.length < 2) return;
+
+      const intervalMs = Number(root.dataset.interval || 5000);
+      let index = 0;
+      let timer: ReturnType<typeof setInterval> | undefined;
+
+      const show = (nextIndex: number) => {
+        index = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const on = i === index;
+          slide.classList.toggle("is-active", on);
+          slide.classList.toggle("opacity-100", on);
+          slide.classList.toggle("opacity-0", !on);
+        });
+      };
+
+      const start = () => {
+        stop();
+        timer = setInterval(() => show(index + 1), intervalMs);
+      };
+
+      const stop = () => {
+        if (timer) clearInterval(timer);
+        timer = undefined;
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      start();
+    });
+  }
+
+  initHeroSliders();
+  document.addEventListener("astro:page-load", initHeroSliders);
+</script>

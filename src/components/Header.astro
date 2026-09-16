@@ -1,4 +1,6 @@
 ---
+import { site } from "../data/contacts";
+
 const path = Astro.url.pathname;
 
 const links = [
@@ -24,16 +26,11 @@ function isActive(href: string) {
     class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6"
   >
     <a href="/" class="flex items-center gap-3 group" aria-label="BGL Group home">
-      <span
-        class="grid h-11 w-11 place-items-center rounded-md bg-navy text-white shadow-sm transition group-hover:bg-navy-dark"
-      >
-        <span class="text-center leading-none">
-          <span class="block text-[13px] font-extrabold tracking-wide">BGL</span>
-          <span class="block text-[6px] font-semibold tracking-wider opacity-90"
-            >GROUP</span
-          >
-        </span>
-      </span>
+      <img
+        src={site.logo}
+        alt="BGL Overseas Ltd."
+        class="h-11 w-auto max-w-[140px] object-contain"
+      />
       <span class="hidden sm:block">
         <span class="block text-sm font-extrabold text-navy tracking-tight"
           >BGL Overseas Ltd.</span

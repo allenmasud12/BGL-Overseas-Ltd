@@ -10,6 +10,11 @@ const company = getCompany("ecommerce")!;
 <BaseLayout title={company.name} description={company.summary}>
   <section class="border-b border-line bg-fog">
     <div class="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+      <img
+        src={company.logo}
+        alt={company.name}
+        class="mb-5 h-16 w-auto max-w-[220px] object-contain"
+      />
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-green">
         Sister company
       </p>

@@ -28,6 +28,7 @@ export const industries = [
 export const jobCategories = [
   {
     title: "General Worker",
+    image: "/images/categories/general-worker.jpg",
     items: [
       "Cleaner",
       "Load/Unload Worker",
@@ -41,6 +42,7 @@ export const jobCategories = [
   },
   {
     title: "Mason & Labor",
+    image: "/images/categories/general-worker.jpg",
     items: [
       "Mason Worker",
       "Wall Plaster",
@@ -53,6 +55,7 @@ export const jobCategories = [
   },
   {
     title: "Hypermarkets",
+    image: "/images/categories/hypermarkets.jpg",
     items: [
       "Salesmen / Salesgirl",
       "Trolley Boy",
@@ -67,6 +70,7 @@ export const jobCategories = [
   },
   {
     title: "Skilled Trades",
+    image: "/images/categories/hypermarkets.jpg",
     items: [
       "Welder (Gas / Arc)",
       "Carpenter",
@@ -81,6 +85,7 @@ export const jobCategories = [
   },
   {
     title: "Hospitality",
+    image: "/images/categories/hospitality.jpg",
     items: [
       "Waiter / Waitress",
       "Housekeeping",
@@ -97,25 +102,36 @@ export const jobCategories = [
 ];
 
 export const clients = [
-  "alRomansiah",
-  "DDR BBQ",
-  "Panda",
-  "Almarai",
-  "Caffé Bene",
-  "Riyadh Elm University",
-  "Al Baraka",
-  "emdad",
-  "al furat",
-  "Al Maskan",
-  "KYAN",
-  "BlessLife",
+  { name: "Client 1", logo: "/images/clients/client-01.jpg" },
+  { name: "Client 2", logo: "/images/clients/client-02.jpg" },
+  { name: "Client 3", logo: "/images/clients/client-03.jpg" },
+  { name: "Client 4", logo: "/images/clients/client-04.jpg" },
+  { name: "Client 5", logo: "/images/clients/client-05.jpg" },
+  { name: "Client 6", logo: "/images/clients/client-06.jpg" },
+  { name: "Client 7", logo: "/images/clients/client-07.jpg" },
+  { name: "Client 8", logo: "/images/clients/client-08.jpg" },
+  { name: "Client 9", logo: "/images/clients/client-09.jpg" },
+  { name: "Client 10", logo: "/images/clients/client-10.jpg" },
+  { name: "Client 11", logo: "/images/clients/client-11.jpg" },
+  { name: "Client 12", logo: "/images/clients/client-12.jpg" },
+  { name: "Client 13", logo: "/images/clients/client-13.jpg" },
+  { name: "Client 14", logo: "/images/clients/client-14.jpg" },
 ];
 
-export const galleryImages = [
-  "/images/gallery/success-14.jpg",
-  "/images/gallery/success-15.jpg",
-  "/images/gallery/success-16.jpg",
-  "/images/gallery/success-17.jpg",
-  "/images/gallery/success-18.jpg",
-  "/images/gallery/success-19.jpg",
+export const galleryImages = Array.from({ length: 37 }, (_, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  return `/images/gallery/success-${n}.jpg`;
+});
+
+export const ksaImages = [
+  "/images/ksa/site-1.jpg",
+  "/images/ksa/site-2.jpg",
+  "/images/ksa/site-3.jpg",
+];
+
+export const teamImages = [
+  "/images/team/team-photo.jpg",
+  "/images/team/training-1.jpg",
+  "/images/team/training-2.jpg",
+  "/images/team/training-3.jpg",
 ];
