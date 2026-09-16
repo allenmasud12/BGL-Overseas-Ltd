@@ -5,7 +5,12 @@ import StatStrip from "../components/StatStrip.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import HeroSlider from "../components/HeroSlider.astro";
 import { companies, badges } from "../data/companies";
-import { site } from "../data/contacts";
+import { site, offices } from "../data/contacts";
+import { coreServices, clients, galleryImages } from "../data/services";
+
+const homeServices = coreServices.slice(0, 6);
+const homeClients = clients.slice(0, 8);
+const homeGallery = galleryImages.slice(0, 6);
 ---
 
 <BaseLayout
@@ -63,6 +68,7 @@ import { site } from "../data/contacts";
 
   <StatStrip />
 
+  <!-- Companies -->
   <section class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
     <SectionHeading
       title="Our companies"
@@ -73,43 +79,153 @@ import { site } from "../data/contacts";
     </div>
   </section>
 
-  <section class="bg-fog">
+  <!-- Services -->
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
+      <SectionHeading
+        title="Services"
+        subtitle="End-to-end workforce solutions — from overseas deployment to visas and training."
+      />
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          homeServices.map((service) => (
+            <li class="flex items-start gap-3 border border-line bg-white px-4 py-3 text-sm text-ink">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green text-[10px] font-bold text-white">
+                ✓
+              </span>
+              {service}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8">
+        <a
+          href="/services"
+          class="inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+          >More services →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section class="border-t border-line bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
+      <SectionHeading
+        title="Clients"
+        subtitle="Partners who trust BGL for the right talent across key industries."
+      />
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {
+          homeClients.map((client) => (
+            <div class="grid min-h-24 place-items-center border border-line bg-fog p-4">
+              <img
+                src={client.logo}
+                alt={client.name}
+                class="max-h-14 w-auto max-w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-8">
+        <a
+          href="/clients"
+          class="inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+          >More clients →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
+      <SectionHeading
+        title="Gallery"
+        subtitle="A glimpse of our success history — teams, deployments, and milestones."
+      />
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          homeGallery.map((src, i) => (
+            <img
+              src={src}
+              alt={`BGL gallery ${i + 1}`}
+              class="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+          ))
+        }
+      </div>
+      <div class="mt-8">
+        <a
+          href="/gallery"
+          class="inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+          >More gallery →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="border-t border-line bg-white">
     <div
       class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-6 md:py-20"
     >
       <div>
         <SectionHeading
-          eyebrow="Why partners choose us"
-          title={site.slogan}
-          subtitle="Placing the right person in the right position at the right time — with transparency, competitive cost, and long-term trust."
+          title="About"
+          subtitle={site.tagline}
         />
-        <ul class="mt-8 space-y-3 text-sm text-muted">
-          <li class="flex gap-3">
-            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green"></span>
-            Government-approved recruiting under BMET RL-2017
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green"></span>
-            7,500+ workers placed across Middle East and Asia
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green"></span>
-            Five offices across Bangladesh with growing KSA presence
-          </li>
-        </ul>
+        <p class="mt-6 text-muted leading-relaxed">
+          BGL Overseas Ltd. is a government-approved recruiting agency licensed
+          under BMET ({site.license}) and a member of BAIRA. We connect
+          Bangladeshi talent with careers across the Middle East and Asia.
+        </p>
         <a
-          href="/services"
+          href="/about"
           class="mt-8 inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
-          >View services</a
+          >More about us →</a
         >
       </div>
       <div class="overflow-hidden">
         <img
           src="/images/hero/vision.jpg"
-          alt="BGL vision — global workforce across industries"
+          alt="About BGL Overseas"
           class="h-full w-full object-cover"
           loading="lazy"
         />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="border-t border-line bg-fog">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
+      <SectionHeading
+        title="Contact"
+        subtitle="Reach our offices across Bangladesh — Banani, Motijheel, Cox’s Bazar, and Rajshahi."
+      />
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          offices.map((o) => (
+            <li class="border border-line bg-white p-5">
+              <p class="font-semibold text-navy">{o.name}</p>
+              <p class="mt-2 text-sm text-muted">{o.address}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-sm text-muted">
+        {site.email} · {site.phones.join(" · ")}
+      </p>
+      <div class="mt-8">
+        <a
+          href="/contact"
+          class="inline-flex rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-dark"
+          >More contact →</a
+        >
       </div>
     </div>
   </section>
