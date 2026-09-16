@@ -17,6 +17,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -24,6 +25,12 @@ body {
   color: var(--color-ink);
   background: #fff;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Width only — never set height:auto globally (breaks Tailwind h-* / aspect boxes). */
+img {
+  max-width: 100%;
 }
 
 ::selection {

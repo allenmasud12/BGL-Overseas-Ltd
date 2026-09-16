@@ -49,12 +49,14 @@ import { coreServices, jobCategories, industries, ksaImages } from "../data/serv
       <div class="mt-8 grid gap-3 sm:grid-cols-3">
         {
           ksaImages.map((src, i) => (
-            <img
-              src={src}
-              alt={`Construction and contracting site ${i + 1}`}
-              class="aspect-[4/3] w-full border border-line object-cover"
-              loading="lazy"
-            />
+            <div class="h-40 overflow-hidden border border-line sm:h-48">
+              <img
+                src={src}
+                alt={`Construction and contracting site ${i + 1}`}
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
           ))
         }
       </div>
@@ -78,12 +80,14 @@ import { coreServices, jobCategories, industries, ksaImages } from "../data/serv
         {
           jobCategories.map((cat) => (
             <div class="overflow-hidden border border-line">
-              <img
-                src={cat.image}
-                alt={cat.title}
-                class="aspect-[16/10] w-full object-cover"
-                loading="lazy"
-              />
+              <div class="h-36 overflow-hidden sm:h-40">
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
               <div class="p-5">
                 <h3 class="rounded-md bg-navy px-3 py-2 text-sm font-bold text-white">
                   {cat.title}

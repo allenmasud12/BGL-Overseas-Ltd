@@ -18,10 +18,9 @@ const {
 ---
 
 <section
-  class="hero-slider relative isolate min-h-[88vh] overflow-hidden bg-navy-dark text-white"
+  class="hero-slider relative isolate min-h-[100svh] overflow-hidden bg-navy-dark text-white md:min-h-[88vh]"
   data-interval={intervalMs}
 >
-  <!-- Layer 0: slides — keep bright so background readable -->
   <div class="absolute inset-0 z-0" aria-hidden="true">
     {
       images.map((src, i) => (
@@ -39,19 +38,14 @@ const {
     }
   </div>
 
-  <!-- Light left fade only — text readable, image still clear -->
+  <!-- Mobile: bottom-heavy overlay. Desktop: left fade -->
   <div
-    class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-navy-dark/75 via-navy-dark/35 to-transparent"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-t from-navy-dark/50 to-transparent"
+    class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-navy-dark via-navy-dark/65 to-navy-dark/25 md:bg-gradient-to-r md:from-navy-dark/80 md:via-navy-dark/40 md:to-transparent"
   >
   </div>
 
-  <!-- Text + CTAs -->
   <div
-    class="relative z-[2] mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 md:px-6 md:pb-20"
+    class="relative z-[2] mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-4 pb-12 pt-24 md:min-h-[88vh] md:px-6 md:pb-20 md:pt-28"
   >
     <slot />
   </div>

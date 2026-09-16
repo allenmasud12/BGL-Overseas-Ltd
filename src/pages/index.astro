@@ -23,26 +23,26 @@ const homeGallery = galleryImages.slice(0, 6);
       <img
         src={site.logo}
         alt="BGL Overseas Ltd."
-        class="mb-6 h-16 w-auto rounded-md bg-white p-2 object-contain md:h-20"
+        class="mb-4 h-12 w-auto max-w-[140px] rounded-md bg-white p-1.5 object-contain sm:mb-6 sm:h-14 sm:max-w-[160px] sm:p-2 md:h-16"
       />
-      <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-green">
+      <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-green sm:mb-3 sm:text-xs sm:tracking-[0.2em]">
         BMET {site.license} · BAIRA · Group of companies
       </p>
-      <h1 class="font-display text-5xl leading-[1.05] text-white md:text-7xl">
+      <h1 class="font-display text-4xl leading-[1.08] text-white sm:text-5xl md:text-7xl">
         BGL Overseas Ltd.
       </h1>
-      <p class="mt-5 max-w-xl text-lg text-white md:text-xl">
+      <p class="mt-4 max-w-xl text-base text-white sm:mt-5 sm:text-lg md:text-xl">
         {site.tagline}
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
         <a
           href="/companies/bgl-overseas"
-          class="rounded-md bg-green px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-green-dark"
+          class="rounded-md bg-green px-5 py-3 text-center text-sm font-semibold text-white shadow-lg hover:bg-green-dark"
           >Explore BGL Overseas</a
         >
         <a
           href="/contact"
-          class="rounded-md border border-white/50 bg-navy-dark/40 px-5 py-3 text-sm font-semibold text-white backdrop-blur hover:bg-navy-dark/60"
+          class="rounded-md border border-white/50 bg-navy-dark/40 px-5 py-3 text-center text-sm font-semibold text-white backdrop-blur hover:bg-navy-dark/60"
           >Contact offices</a
         >
       </div>
@@ -51,14 +51,14 @@ const homeGallery = galleryImages.slice(0, 6);
 
   <section class="border-b border-line bg-white">
     <div
-      class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-8 px-4 py-6 md:px-6"
+      class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-4 px-4 py-5 sm:gap-8 sm:py-6 md:px-6"
     >
       {
         badges.map((b) => (
           <img
             src={b.src}
             alt={b.name}
-            class="h-12 w-auto object-contain opacity-90"
+            class="h-9 w-auto max-w-[110px] object-contain opacity-90 sm:h-11 sm:max-w-[140px]"
             loading="lazy"
           />
         ))
@@ -122,7 +122,7 @@ const homeGallery = galleryImages.slice(0, 6);
               <img
                 src={client.logo}
                 alt={client.name}
-                class="max-h-14 w-auto max-w-full object-contain"
+                class="h-12 w-auto max-w-[140px] object-contain"
                 loading="lazy"
               />
             </div>
@@ -149,12 +149,14 @@ const homeGallery = galleryImages.slice(0, 6);
       <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {
           homeGallery.map((src, i) => (
-            <img
-              src={src}
-              alt={`BGL gallery ${i + 1}`}
-              class="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
+            <div class="h-48 overflow-hidden bg-white sm:h-52">
+              <img
+                src={src}
+                alt={`BGL gallery ${i + 1}`}
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
           ))
         }
       </div>
@@ -189,7 +191,7 @@ const homeGallery = galleryImages.slice(0, 6);
           >More about us →</a
         >
       </div>
-      <div class="overflow-hidden">
+      <div class="h-56 overflow-hidden md:h-72">
         <img
           src="/images/hero/vision.jpg"
           alt="About BGL Overseas"

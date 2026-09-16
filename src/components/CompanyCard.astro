@@ -11,20 +11,20 @@ const isExternal = Boolean(company.external);
 
 <a
   href={company.href}
-  class="group block border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[0_12px_40px_-20px_rgba(26,67,141,0.35)]"
+  class="group block border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[0_12px_40px_-20px_rgba(26,67,141,0.35)] sm:p-6"
   target={isExternal ? "_blank" : undefined}
   rel={isExternal ? "noopener noreferrer" : undefined}
 >
   <img
     src={company.logo}
     alt={`${company.name} logo`}
-    class="mb-5 max-h-14 w-auto max-w-[180px] object-contain"
+    class="mb-4 h-12 w-auto max-w-[160px] object-contain sm:mb-5 sm:h-14 sm:max-w-[180px]"
     loading="lazy"
   />
-  <h3 class="text-lg font-bold text-navy group-hover:text-navy-light">
+  <h3 class="text-base font-bold text-navy group-hover:text-navy-light sm:text-lg">
     {company.name}
   </h3>
-  <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-green">
+  <p class="mt-1 text-[11px] font-semibold uppercase tracking-wide text-green sm:text-xs">
     {company.tagline}
   </p>
   <p class="mt-3 text-sm leading-relaxed text-muted">{company.summary}</p>
