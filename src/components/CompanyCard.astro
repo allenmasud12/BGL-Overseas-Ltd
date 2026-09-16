@@ -6,11 +6,14 @@ interface Props {
 }
 
 const { company } = Astro.props;
+const isExternal = Boolean(company.external);
 ---
 
 <a
   href={company.href}
   class="group block border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[0_12px_40px_-20px_rgba(26,67,141,0.35)]"
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
 >
   <img
     src={company.logo}
@@ -28,7 +31,7 @@ const { company } = Astro.props;
   <span
     class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-navy"
   >
-    Learn more
+    {isExternal ? "Visit website" : "Learn more"}
     <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
   </span>
 </a>

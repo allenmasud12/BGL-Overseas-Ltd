@@ -36,7 +36,12 @@ import { companies, badges } from "../data/companies";
         {
           companies.map((c) => (
             <li>
-              <a class="hover:text-white" href={c.href}>
+              <a
+                class="hover:text-white"
+                href={c.href}
+                target={c.external ? "_blank" : undefined}
+                rel={c.external ? "noopener noreferrer" : undefined}
+              >
                 {c.name}
               </a>
             </li>

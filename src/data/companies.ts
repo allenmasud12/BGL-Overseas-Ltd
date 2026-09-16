@@ -5,6 +5,7 @@ export type Company = {
   summary: string;
   href: string;
   logo: string;
+  external?: boolean;
   accent?: string;
   featured?: boolean;
 };
@@ -26,8 +27,9 @@ export const companies: Company[] = [
     tagline: "Local manpower supply",
     summary:
       "Government-approved local manpower supply company supporting domestic staffing needs across Bangladesh.",
-    href: "/companies/ar-brothers",
+    href: "https://arbrotherslimited.com/",
     logo: "/images/logos/ar-brothers.png",
+    external: true,
   },
   {
     slug: "ar-international",
@@ -44,8 +46,9 @@ export const companies: Company[] = [
     tagline: "Achieve your dream with us",
     summary:
       "Government-authenticated higher study services helping students pursue education abroad with clarity and care.",
-    href: "/companies/study-way",
+    href: "https://a1studyway.com/",
     logo: "/images/logos/study-way.png",
+    external: true,
   },
   {
     slug: "dhaka-travels",
@@ -71,8 +74,9 @@ export const companies: Company[] = [
     tagline: "Group lifestyle brand",
     summary:
       "A sister brand in the BGL group ecosystem, extending the group’s presence beyond recruitment and travel.",
-    href: "/companies/mycity",
+    href: "https://mycitybdweb.netlify.app/",
     logo: "/images/logos/mycity.png",
+    external: true,
   },
 ];
 
