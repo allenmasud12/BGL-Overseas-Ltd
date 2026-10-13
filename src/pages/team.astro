@@ -26,7 +26,7 @@ const members = teamMembers.filter((m) => !m.featured);
     <div class="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-10">
       <div class="overflow-hidden">
         <img
-          src="/images/team/team-group.jpg"
+          src="/images/team/team-group.jpeg"
           alt="BGL Overseas Ltd. team group photo"
           class="h-auto w-full object-cover object-center"
           loading="eager"
@@ -43,11 +43,11 @@ const members = teamMembers.filter((m) => !m.featured);
             Leadership
           </p>
           <article class="grid items-center gap-8 md:grid-cols-[220px_1fr] lg:grid-cols-[260px_1fr]">
-            <div class="mx-auto w-full max-w-[240px] overflow-hidden bg-fog md:max-w-[260px]">
+            <div class="mx-auto aspect-[3/4] w-full max-w-[240px] overflow-hidden bg-fog md:max-w-[260px]">
               <img
                 src={featured.image}
                 alt={featured.name}
-                class="h-auto w-full object-cover object-top"
+                class="h-full w-full object-cover object-top"
                 loading="eager"
               />
             </div>
@@ -81,11 +81,11 @@ const members = teamMembers.filter((m) => !m.featured);
       {
         members.map((member) => (
           <article class="group text-center">
-            <div class="mx-auto w-full overflow-hidden bg-fog">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-fog">
               <img
                 src={member.image}
                 alt={member.name}
-                class="h-auto w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
                 loading="lazy"
               />
             </div>
