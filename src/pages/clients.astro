@@ -22,11 +22,11 @@ import { clients } from "../data/services";
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {
         clients.map((client) => (
-          <div class="grid min-h-28 place-items-center border border-line bg-white p-4">
+          <div class="grid min-h-40 place-items-center border border-line bg-white p-6 sm:min-h-44 sm:p-8">
             <img
               src={client.logo}
               alt={client.name}
-              class="max-h-14 w-auto max-w-[140px] object-contain"
+              class="max-h-24 w-auto max-w-[200px] object-contain sm:max-h-28 sm:max-w-[220px]"
               loading="lazy"
             />
           </div>
