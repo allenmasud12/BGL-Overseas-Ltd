@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { coreServices, jobCategories, industries, ksaImages, oilGasImages } from "../data/services";
+import { coreServices, jobCategories, industries, ksaImages, oilGasImages, manufacturingImages } from "../data/services";
 ---
 
 <BaseLayout
@@ -73,6 +73,23 @@ import { coreServices, jobCategories, industries, ksaImages, oilGasImages } from
               <img
                 src={src}
                 alt={`Oil and gas ${i + 1}`}
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          ))
+        }
+      </div>
+      <h3 class="mt-10 text-sm font-bold uppercase tracking-wide text-green">
+        Manufacturing
+      </h3>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        {
+          manufacturingImages.map((src, i) => (
+            <div class="h-40 overflow-hidden border border-line sm:h-48">
+              <img
+                src={src}
+                alt={`Manufacturing ${i + 1}`}
                 class="h-full w-full object-cover"
                 loading="lazy"
               />

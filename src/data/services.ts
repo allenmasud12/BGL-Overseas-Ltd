@@ -54,6 +54,19 @@ export const jobCategories = [
     ],
   },
   {
+    title: "Manufacturing",
+    image: "/images/manufacturing/manufacturing-01.jpg",
+    items: [
+      "Factory Worker",
+      "Machine Operator",
+      "Assembly Line Worker",
+      "Quality Control",
+      "Packaging Worker",
+      "Warehouse Worker",
+      "Production Supervisor",
+    ],
+  },
+  {
     title: "General Worker",
     image: "/images/categories/general-worker.jpg",
     items: [
@@ -168,6 +181,15 @@ export const oilGasImages = [
   "/images/Oil_and_Gas_6_Photos/oil-04.jpg",
   "/images/Oil_and_Gas_6_Photos/oil-05.jpg",
   "/images/Oil_and_Gas_6_Photos/oil-06.jpg",
+];
+
+export const manufacturingImages = [
+  "/images/manufacturing/manufacturing-01.jpg",
+  "/images/manufacturing/manufacturing-02.jpg",
+  "/images/manufacturing/manufacturing-03.jpg",
+  "/images/manufacturing/manufacturing-04.jpg",
+  "/images/manufacturing/manufacturing-05.jpg",
+  "/images/manufacturing/manufacturing-06.jpg",
 ];
 
 export const teamImages = [
