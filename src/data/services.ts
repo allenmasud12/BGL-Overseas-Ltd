@@ -27,6 +27,33 @@ export const industries = [
 
 export const jobCategories = [
   {
+    title: "Construction",
+    image: "/images/Construction_8_Photos/Construction_01.png",
+    items: [
+      "Mason Worker",
+      "Steel Fixer",
+      "Carpenter",
+      "Painter",
+      "Plumber / Pipe Fitter",
+      "Electrician / Wireman",
+      "Concrete Foreman",
+      "Scaffolding Worker",
+    ],
+  },
+  {
+    title: "Oil and Gas",
+    image: "/images/Oil_and_Gas_6_Photos/oil-01.webp",
+    items: [
+      "Rigger",
+      "Pipe Fitter",
+      "Welder (Gas / Arc)",
+      "Instrument Technician",
+      "Helper / Labor",
+      "Safety Officer",
+      "Plant Operator",
+    ],
+  },
+  {
     title: "General Worker",
     image: "/images/categories/general-worker.jpg",
     items: [
@@ -42,7 +69,7 @@ export const jobCategories = [
   },
   {
     title: "Mason & Labor",
-    image: "/images/categories/general-worker.jpg",
+    image: "/images/Construction_8_Photos/Construction_02.png",
     items: [
       "Mason Worker",
       "Wall Plaster",
@@ -70,7 +97,7 @@ export const jobCategories = [
   },
   {
     title: "Skilled Trades",
-    image: "/images/categories/hypermarkets.jpg",
+    image: "/images/Construction_8_Photos/Construction_03.png",
     items: [
       "Welder (Gas / Arc)",
       "Carpenter",
@@ -124,9 +151,23 @@ export const galleryImages = Array.from({ length: 35 }, (_, i) => {
 });
 
 export const ksaImages = [
-  "/images/ksa/site-1.jpg",
-  "/images/ksa/site-2.jpg",
-  "/images/ksa/site-3.jpg",
+  "/images/Construction_8_Photos/Construction_01.png",
+  "/images/Construction_8_Photos/Construction_02.png",
+  "/images/Construction_8_Photos/Construction_03.png",
+  "/images/Construction_8_Photos/Construction_04.png",
+  "/images/Construction_8_Photos/Construction_05.png",
+  "/images/Construction_8_Photos/Construction_06.jpg",
+  "/images/Construction_8_Photos/Construction_07.jpg",
+  "/images/Construction_8_Photos/Construction_08.jpg",
+];
+
+export const oilGasImages = [
+  "/images/Oil_and_Gas_6_Photos/oil-01.webp",
+  "/images/Oil_and_Gas_6_Photos/oil-02.webp",
+  "/images/Oil_and_Gas_6_Photos/oil-03.webp",
+  "/images/Oil_and_Gas_6_Photos/oil-04.jpg",
+  "/images/Oil_and_Gas_6_Photos/oil-05.jpg",
+  "/images/Oil_and_Gas_6_Photos/oil-06.jpg",
 ];
 
 export const teamImages = [

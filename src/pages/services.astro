@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { coreServices, jobCategories, industries, ksaImages } from "../data/services";
+import { coreServices, jobCategories, industries, ksaImages, oilGasImages } from "../data/services";
 ---
 
 <BaseLayout
@@ -46,13 +46,33 @@ import { coreServices, jobCategories, industries, ksaImages } from "../data/serv
           ))
         }
       </div>
-      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      <h3 class="mt-8 text-sm font-bold uppercase tracking-wide text-green">
+        Construction
+      </h3>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {
           ksaImages.map((src, i) => (
             <div class="h-40 overflow-hidden border border-line sm:h-48">
               <img
                 src={src}
-                alt={`Construction and contracting site ${i + 1}`}
+                alt={`Construction site ${i + 1}`}
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          ))
+        }
+      </div>
+      <h3 class="mt-10 text-sm font-bold uppercase tracking-wide text-green">
+        Oil and Gas
+      </h3>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-3">
+        {
+          oilGasImages.map((src, i) => (
+            <div class="h-40 overflow-hidden border border-line sm:h-48">
+              <img
+                src={src}
+                alt={`Oil and gas ${i + 1}`}
                 class="h-full w-full object-cover"
                 loading="lazy"
               />
