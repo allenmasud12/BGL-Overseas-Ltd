@@ -11,6 +11,7 @@ export const turkeyAssets = {
   hero: "/images/turky_doc/banner.jpg",
   maiden: "/images/turky_doc/maiden-tower.jpg",
   factory: "/images/turky_doc/factory-worker.jpg",
+  worker: "/images/turky_doc/worker.png",
 };
 
 export const turkeySubs: TurkeySubLink[] = [
