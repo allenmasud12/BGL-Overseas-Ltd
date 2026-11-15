@@ -324,19 +324,6 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
       </div>
     </section>
   </div>
-  <script is:inline>
-    (function () {
-      var DESIGN = 820;
-      var page = document.querySelector(".turkey-page");
-      function fit() {
-        if (!page) return;
-        var w = document.documentElement.clientWidth;
-        page.style.zoom = w < DESIGN ? String(w / DESIGN) : "";
-      }
-      fit();
-      window.addEventListener("resize", fit);
-    })();
-  </script>
 </BaseLayout>
 
 <style is:global>
@@ -386,7 +373,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     margin: 0 auto;
     padding: 1.1rem 1rem 1.35rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 768px) {
     .turkey-hero__inner {
       padding: 1.25rem 1.5rem 1.6rem;
     }
@@ -464,7 +451,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     gap: 0.65rem;
     padding: 1.25rem 1rem 1.25rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 640px) {
     .turkey-stats {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -521,7 +508,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     gap: 1rem;
     align-items: stretch;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 900px) {
     .turkey-mid {
       grid-template-columns: 1.1fr 0.9fr;
       padding-left: 1.5rem;
@@ -609,7 +596,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     color: var(--tk-blue);
     line-height: 1.4;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 640px) {
     .turkey-about {
       display: block;
       min-height: 310px;
@@ -712,7 +699,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     padding: 0;
     margin: 0;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 900px) {
     .turkey-cols {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding-left: 1.5rem;
@@ -731,7 +718,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     border: 1px solid #d9e4f2;
     border-radius: 0.85rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 768px) {
     .turkey-block {
       padding: 1.75rem 1.5rem;
     }
@@ -743,7 +730,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     border-radius: 0;
     padding: 0 1rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 768px) {
     .turkey-block.turkey-block--bare {
       padding: 0 1.5rem;
     }
@@ -776,7 +763,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     display: grid;
     gap: 1.25rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 768px) {
     .turkey-docs {
       grid-template-columns: 1fr 1fr;
     }
@@ -842,7 +829,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 768px) {
     .turkey-duo {
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
@@ -973,7 +960,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     display: grid;
     gap: 0.75rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 768px) {
     .turkey-subs {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding-left: 1.5rem;
@@ -1011,9 +998,9 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     display: grid;
     gap: 0.85rem;
   }
-  @media (min-width: 0px) {
+  @media (min-width: 900px) {
     .turkey-cta {
-      grid-template-columns: 1fr 1.1fr;
+      grid-template-columns: 1.3fr 1fr;
       padding-left: 1.5rem;
       padding-right: 1.5rem;
       align-items: center;
@@ -1042,9 +1029,9 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     color: #fff;
     box-shadow: 0 10px 28px rgba(0, 71, 149, 0.22);
   }
-  @media (min-width: 0px) {
+  @media (min-width: 640px) {
     .turkey-contact {
-      grid-template-columns: minmax(0, 1fr) 7.5rem;
+      grid-template-columns: minmax(0, 1fr) 9.5rem;
       grid-template-areas:
         "head apply"
         "pills apply";
@@ -1101,7 +1088,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     border-radius: 999px;
     background: #fff;
     color: #0b2a55;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.35;
     min-width: 0;
@@ -1109,7 +1096,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
   .turkey-pills li.turkey-pill--address {
     border-radius: 1.1rem;
     align-items: center;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
   }
   .turkey-pills a {
     color: inherit;
@@ -1176,5 +1163,76 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     font-size: 0.72rem;
     font-weight: 600;
     line-height: 1.4;
+  }
+
+  /* Mobile refinements */
+  @media (max-width: 639px) {
+    .turkey-stats {
+      gap: 0.5rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    .turkey-stat {
+      padding: 0.7rem 0.5rem;
+    }
+    .turkey-stat__icon {
+      width: 2.3rem;
+      height: 2.3rem;
+      margin-bottom: 0.4rem;
+    }
+    .turkey-stat__icon svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+    .turkey-stat__label {
+      font-size: 0.62rem;
+    }
+    .turkey-stat__value {
+      font-size: 0.85rem;
+    }
+
+    /* portrait video: fill the box instead of black side bars */
+    .turkey-video__frame {
+      min-height: 22rem;
+    }
+    .turkey-video__frame video {
+      object-fit: cover;
+    }
+
+    .turkey-contact {
+      padding: 0.9rem;
+    }
+    .turkey-contact h3 {
+      font-size: 1.3rem;
+    }
+    .turkey-pills li {
+      font-size: 0.85rem;
+    }
+    .turkey-apply {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        "icon label"
+        "icon sub";
+      column-gap: 0.9rem;
+      row-gap: 0.1rem;
+      align-items: center;
+      justify-items: start;
+      min-height: 0;
+      padding: 0.8rem 1rem;
+      text-align: left;
+    }
+    .turkey-apply__icon {
+      grid-area: icon;
+      width: 2.8rem;
+      height: 3.2rem;
+    }
+    .turkey-apply__label {
+      grid-area: label;
+      font-size: 1.15rem;
+    }
+    .turkey-apply__sub {
+      grid-area: sub;
+    }
   }
 </style>
