@@ -1,0 +1,1012 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { turkeyAssets, turkeyJob, turkeySubs } from "../../data/turkey";
+import { site, offices } from "../../data/contacts";
+
+const banani = offices[0];
+const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
+---
+
+<BaseLayout
+  title="Turkey Project"
+  description="Manpower requirement from Bangladesh for employment in HGT Group — Türkiye. Factory Worker, USD 500, BGL Overseas Ltd."
+  image={turkeyAssets.hero}
+>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap"
+  />
+
+  <div class="turkey-page">
+    <!-- HERO -->
+    <section class="turkey-hero">
+      <img src={turkeyAssets.hero} alt="" class="turkey-hero__bg" />
+      <div class="turkey-hero__shade"></div>
+      <div class="turkey-hero__inner">
+        <div class="turkey-hero__top">
+          <span class="turkey-badge">{turkeyJob.titleBn}</span>
+        </div>
+        <h1 class="turkey-hero__title">{turkeyJob.title}</h1>
+        <p class="turkey-hero__bn">{turkeyJob.taglineBn}</p>
+        <div class="turkey-hero__actions">
+          <a href="#project-details" class="turkey-btn turkey-btn--green">View Details</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" class="turkey-btn turkey-btn--ghost"
+            >WhatsApp</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <section class="turkey-stats">
+      {
+        turkeyJob.highlights.map((item) => (
+          <div class="turkey-stat">
+            <div class="turkey-stat__icon" aria-hidden="true">
+              {item.icon === "briefcase" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  <path d="M3 12h18" />
+                </svg>
+              )}
+              {item.icon === "users" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="3" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a3 3 0 0 1 0 5.72" />
+                </svg>
+              )}
+              {item.icon === "pin" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              )}
+              {item.icon === "money" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M6 10v4M18 10v4" />
+                </svg>
+              )}
+              {item.icon === "clock" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              )}
+              {item.icon === "calendar" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M8 3v4M16 3v4M3 10h18" />
+                </svg>
+              )}
+            </div>
+            <p class="turkey-stat__label">{item.label}</p>
+            <p class="turkey-stat__value">{item.value}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- ABOUT + VIDEO -->
+    <section class="turkey-mid">
+      <article class="turkey-about">
+        <h2>About {turkeyJob.company}</h2>
+        <p>
+          {turkeyJob.company} is a well-established company in Türkiye recruiting skilled and
+          dedicated workers from Bangladesh. Through BGL Overseas Ltd. ({site.license}), candidates
+          receive legal, transparent, and end-to-end recruitment support.
+        </p>
+        <div class="turkey-about__media">
+          <img
+            src={turkeyAssets.factory}
+            alt="Factory work environment"
+            loading="lazy"
+          />
+        </div>
+        <div class="turkey-about__foot">
+          <p>Build Your Career With HGT Group in Türkiye</p>
+        </div>
+      </article>
+
+      <article class="turkey-video">
+        <div class="turkey-video__head">Job Location & Work Environment (Video)</div>
+        <div class="turkey-video__frame">
+          <video
+            class="turkey-autoplay"
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster={turkeyAssets.factory}
+          >
+            <source src={turkeyAssets.demoVideo} type="video/mp4" />
+          </video>
+        </div>
+        <div class="turkey-video__foot">
+          <a href="#work-demo">
+            <span class="turkey-play">▶</span>
+            Watch Full Video
+          </a>
+          <span>See the real workplace & life in Türkiye →</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- JUMP CARDS -->
+    <section class="turkey-subs">
+      {
+        turkeySubs.map((sub) => (
+          <a href={sub.href} class="turkey-sub">
+            <strong>{sub.label}</strong>
+            <span>{sub.summary}</span>
+          </a>
+        ))
+      }
+    </section>
+
+    <!-- PROJECT DETAILS -->
+    <section class="turkey-block" id="project-details">
+      <div class="turkey-block__head">
+        <p class="turkey-block__eyebrow">Turkey Project</p>
+        <h2>Turkey Project Details</h2>
+        <p>{turkeyJob.title}</p>
+      </div>
+
+      <div class="turkey-cols turkey-cols--flush">
+        <div class="turkey-col turkey-col--blue">
+          <h3>Job Details</h3>
+          <ul>
+            <li><strong>Position:</strong> {turkeyJob.position}</li>
+            <li><strong>Number of Persons:</strong> {turkeyJob.persons}</li>
+            <li><strong>Place of Employment:</strong> {turkeyJob.place}</li>
+            <li><strong>Monthly Salary:</strong> {turkeyJob.salary}</li>
+            <li><strong>Duty Hours:</strong> {turkeyJob.dutyHours}</li>
+            <li><strong>Working Days:</strong> {turkeyJob.workingDays}</li>
+          </ul>
+        </div>
+
+        <div class="turkey-col turkey-col--green">
+          <h3>Requirements & Criteria</h3>
+          <ul>
+            {turkeyJob.requirements.map((item) => <li>✓ {item}</li>)}
+          </ul>
+        </div>
+
+        <div class="turkey-col turkey-col--purple">
+          <h3>Other Benefits</h3>
+          <ul>
+            {
+              turkeyJob.benefits.map((item) => (
+                <li>
+                  <strong>{item.label}</strong>
+                  <span>{item.value}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="turkey-docs">
+        <div>
+          <h3>প্রয়োজনীয় ডকুমেন্টস</h3>
+          <ul>
+            {turkeyJob.documents.map((item) => <li>• {item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>প্রসেসিং</h3>
+          <ol>
+            {turkeyJob.processing.map((item) => <li>{item}</li>)}
+          </ol>
+          <p class="turkey-docs__note">{turkeyJob.processDays}</p>
+        </div>
+      </div>
+
+      <div class="turkey-warnings">
+        {
+          turkeyJob.notes.map((note) => (
+            <p>{note}</p>
+          ))
+        }
+      </div>
+
+      <div class="turkey-process-img">
+        <img
+          src={turkeyAssets.process}
+          alt="Turkey work permit visa process"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- JOB CIRCULAR -->
+    <section class="turkey-block" id="job-circular">
+      <div class="turkey-block__head">
+        <p class="turkey-block__eyebrow">Turkey Project</p>
+        <h2>Job Circular / Banners</h2>
+        <p>Official recruitment circular for Factory Worker roles with HGT Group in Türkiye.</p>
+      </div>
+      <figure class="turkey-circular">
+        <img
+          src={turkeyAssets.circular}
+          alt="Turkey Factory Worker job circular — HGT Group via BGL Overseas Ltd."
+          loading="lazy"
+        />
+        <figcaption>
+          {turkeyJob.company} · Factory Worker · {turkeyJob.salary} · WhatsApp{" "}
+          {turkeyJob.whatsappDisplay}
+        </figcaption>
+      </figure>
+      <div class="turkey-hero__actions" style="justify-content:center;margin-top:1rem;">
+        <a href={turkeyAssets.circular} download class="turkey-btn turkey-btn--green"
+          >Download circular</a
+        >
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="turkey-btn turkey-btn--blue"
+          >WhatsApp {turkeyJob.whatsappDisplay}</a
+        >
+      </div>
+    </section>
+
+    <!-- WORK DEMO -->
+    <section class="turkey-block" id="work-demo">
+      <div class="turkey-block__head">
+        <p class="turkey-block__eyebrow">Turkey Project</p>
+        <h2>Work Demo Video</h2>
+        <p>See the workplace and work environment for Factory Worker roles in Türkiye.</p>
+      </div>
+      <div class="turkey-video turkey-video--full">
+        <div class="turkey-video__frame">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={turkeyAssets.factory}
+          >
+            <source src={turkeyAssets.demoVideo} type="video/mp4" />
+          </video>
+        </div>
+      </div>
+      <p class="turkey-video-caption">
+        {turkeyJob.company} · Work · Grow · Build Your Future
+      </p>
+    </section>
+
+    <!-- CTA FOOTER -->
+    <section class="turkey-cta">
+      <div class="turkey-dream">
+        <img src={turkeyAssets.maiden} alt="" />
+        <div class="turkey-dream__shade"></div>
+        <div class="turkey-dream__content">
+          <p class="turkey-dream__bn">{turkeyJob.dreamBn}</p>
+          <div class="turkey-trust">
+            <span>Safe Process & Legal Recruitment</span>
+            <span>Transparent & Reliable Service</span>
+            <span>Experienced Team</span>
+            <span>Your Success Our Priority</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="turkey-contact">
+        <h3>যোগাযোগ করুন</h3>
+        <ul>
+          <li>
+            <strong>WhatsApp</strong>
+            <a href={wa} target="_blank" rel="noopener noreferrer">{turkeyJob.whatsappDisplay}</a>
+          </li>
+          <li>
+            <strong>Email</strong>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <strong>Website</strong>
+            <a href={site.website} target="_blank" rel="noopener noreferrer"
+              >{site.website.replace(/^https?:\/\//, "")}</a
+            >
+          </li>
+          {banani && (
+            <li>
+              <strong>Address</strong>
+              <span>{banani.address}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <a href="/contact" class="turkey-apply">
+        <span class="turkey-apply__icon" aria-hidden="true">📄</span>
+        <span class="turkey-apply__label">Apply Now</span>
+        <span class="turkey-apply__sub">Your bright future starts here</span>
+      </a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .turkey-page {
+    --tk-blue: #004795;
+    --tk-blue-dark: #003366;
+    --tk-green: #27a745;
+    --tk-purple: #6f2da8;
+    --tk-red: #d60a0a;
+    --tk-bn: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+    background: #f4f7fb;
+    color: #123;
+  }
+
+  .turkey-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(180px, 28vw, 280px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #fff;
+  }
+  .turkey-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .turkey-hero__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(0, 51, 102, 0.88) 0%,
+      rgba(0, 71, 149, 0.55) 48%,
+      rgba(214, 10, 10, 0.35) 100%
+    );
+  }
+  .turkey-hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.1rem 1rem 1.35rem;
+  }
+  @media (min-width: 768px) {
+    .turkey-hero__inner {
+      padding: 1.25rem 1.5rem 1.6rem;
+    }
+  }
+  .turkey-hero__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .turkey-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--tk-blue);
+    font-family: var(--tk-bn);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.9rem;
+  }
+  .turkey-hero__title {
+    margin-top: 0.65rem;
+    max-width: 48rem;
+    font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  }
+  .turkey-hero__bn {
+    margin-top: 0.45rem;
+    max-width: 40rem;
+    font-family: var(--tk-bn);
+    font-size: clamp(0.82rem, 1.6vw, 0.98rem);
+    font-weight: 600;
+    color: #ffe082;
+    line-height: 1.45;
+  }
+  .turkey-hero__actions {
+    margin-top: 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .turkey-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45rem;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .turkey-btn--green {
+    background: var(--tk-green);
+    color: #fff;
+  }
+  .turkey-btn--ghost {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  .turkey-stats {
+    max-width: 72rem;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding: 1.25rem 1rem 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .turkey-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .turkey-stats {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  .turkey-stat {
+    background: #fff;
+    border: 1px solid #d9e4f2;
+    border-radius: 0.65rem;
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 71, 149, 0.08);
+  }
+  .turkey-stat__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 auto 0.55rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(0, 71, 149, 0.1);
+    color: var(--tk-blue);
+  }
+  .turkey-stat__icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .turkey-stat__label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5b6b82;
+  }
+  .turkey-stat__value {
+    margin-top: 0.25rem;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--tk-blue);
+    line-height: 1.25;
+  }
+
+  .turkey-mid {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.5rem 1rem 1.5rem;
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .turkey-mid {
+      grid-template-columns: 1.05fr 0.95fr;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  .turkey-about,
+  .turkey-video {
+    background: #fff;
+    border: 1px solid #d9e4f2;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 71, 149, 0.06);
+    height: fit-content;
+  }
+  .turkey-about {
+    padding: 1.25rem;
+  }
+  .turkey-about h2 {
+    color: var(--tk-blue);
+    font-size: 1.45rem;
+    font-weight: 800;
+  }
+  .turkey-about > p {
+    margin-top: 0.7rem;
+    color: #4b5a70;
+    line-height: 1.65;
+    font-size: 0.95rem;
+  }
+  .turkey-about__media {
+    margin-top: 1rem;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .turkey-about__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .turkey-about__foot {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .turkey-about__foot p {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--tk-blue);
+  }
+  .turkey-video__head {
+    background: var(--tk-blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+  }
+  .turkey-video__frame {
+    background: #001a33;
+    max-height: 220px;
+    overflow: hidden;
+  }
+  .turkey-video__frame video {
+    display: block;
+    width: 100%;
+    height: 220px;
+    max-height: 220px;
+    object-fit: cover;
+    object-position: center;
+  }
+  .turkey-video--full .turkey-video__frame {
+    max-height: 360px;
+  }
+  .turkey-video--full .turkey-video__frame video {
+    height: min(56vw, 360px);
+    max-height: 360px;
+  }
+  .turkey-video__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    background: #f7fafc;
+    border-top: 1px solid #e2eaf4;
+    font-size: 0.82rem;
+  }
+  .turkey-video__foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--tk-red);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .turkey-play {
+    display: inline-grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 999px;
+    background: var(--tk-red);
+    color: #fff;
+    font-size: 0.65rem;
+  }
+  .turkey-video__foot > span {
+    color: #5b6b82;
+  }
+
+  .turkey-cols {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1rem 1.5rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .turkey-cols--flush {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .turkey-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .turkey-cols--flush {
+      padding: 0;
+    }
+  }
+  .turkey-block {
+    max-width: 72rem;
+    margin: 0 auto 1.5rem;
+    padding: 1.5rem 1rem;
+    scroll-margin-top: 5.5rem;
+    background: #fff;
+    border: 1px solid #d9e4f2;
+    border-radius: 0.85rem;
+  }
+  @media (min-width: 768px) {
+    .turkey-block {
+      padding: 1.75rem 1.5rem;
+    }
+  }
+  .turkey-block__head {
+    margin-bottom: 1.25rem;
+  }
+  .turkey-block__eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tk-green);
+  }
+  .turkey-block__head h2 {
+    margin: 0;
+    color: var(--tk-blue);
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+  }
+  .turkey-block__head > p {
+    margin: 0.45rem 0 0;
+    color: #5b6b82;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .turkey-docs {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .turkey-docs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .turkey-docs h3 {
+    margin: 0 0 0.65rem;
+    color: var(--tk-blue);
+    font-size: 1.1rem;
+    font-family: var(--tk-bn);
+    font-weight: 800;
+  }
+  .turkey-docs ul,
+  .turkey-docs ol {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #4b5a70;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .turkey-docs ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .turkey-docs__note {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--tk-blue);
+  }
+  .turkey-warnings {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .turkey-warnings p {
+    margin: 0;
+    border: 1px solid #f5c2c2;
+    background: #fff5f5;
+    color: #8a1f1f;
+    border-radius: 0.5rem;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: var(--tk-bn);
+    line-height: 1.45;
+  }
+  .turkey-process-img {
+    margin-top: 1.25rem;
+    border: 1px solid #d9e4f2;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    background: #f4f7fb;
+  }
+  .turkey-process-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .turkey-circular {
+    margin: 0;
+    border: 1px solid #d9e4f2;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+  .turkey-circular img {
+    display: block;
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto;
+    height: auto;
+  }
+  .turkey-circular figcaption {
+    border-top: 1px solid #d9e4f2;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #5b6b82;
+  }
+  .turkey-video--full {
+    border-radius: 0.65rem;
+  }
+  .turkey-btn--blue {
+    background: var(--tk-blue);
+    color: #fff;
+  }
+  .turkey-video-caption {
+    margin: 0.85rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #5b6b82;
+  }
+  .turkey-col {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid transparent;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  }
+  .turkey-col h3 {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .turkey-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 1rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .turkey-col li {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #334155;
+  }
+  .turkey-col li strong {
+    color: #0f172a;
+  }
+  .turkey-col--blue h3 {
+    background: var(--tk-blue);
+  }
+  .turkey-col--blue {
+    border-color: #c9daf0;
+  }
+  .turkey-col--green h3 {
+    background: var(--tk-green);
+  }
+  .turkey-col--green {
+    border-color: #c7ebd1;
+  }
+  .turkey-col--purple h3 {
+    background: var(--tk-purple);
+  }
+  .turkey-col--purple {
+    border-color: #dfc8f3;
+  }
+  .turkey-col--purple li {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .turkey-subs {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1rem 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .turkey-subs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  .turkey-sub {
+    display: grid;
+    gap: 0.35rem;
+    background: #fff;
+    border: 1px solid #d9e4f2;
+    border-radius: 0.65rem;
+    padding: 1rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .turkey-sub:hover {
+    border-color: var(--tk-blue);
+    transform: translateY(-2px);
+  }
+  .turkey-sub strong {
+    color: var(--tk-blue);
+    font-size: 0.95rem;
+  }
+  .turkey-sub span {
+    color: #5b6b82;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .turkey-cta {
+    max-width: 72rem;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+  @media (min-width: 900px) {
+    .turkey-cta {
+      grid-template-columns: 1.35fr 1fr auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      align-items: stretch;
+    }
+  }
+  .turkey-dream {
+    position: relative;
+    isolation: isolate;
+    min-height: 220px;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .turkey-dream img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .turkey-dream__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 51, 102, 0.88), rgba(0, 71, 149, 0.55));
+  }
+  .turkey-dream__content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    color: #fff;
+  }
+  .turkey-dream__bn {
+    font-family: var(--tk-bn);
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.45;
+    max-width: 22rem;
+  }
+  .turkey-trust {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .turkey-trust span {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .turkey-contact {
+    background: var(--tk-blue-dark);
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+  }
+  .turkey-contact h3 {
+    margin: 0 0 0.85rem;
+    font-family: var(--tk-bn);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .turkey-contact ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .turkey-contact li {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  .turkey-contact strong {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+  }
+  .turkey-contact a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .turkey-contact a:hover {
+    text-decoration: underline;
+  }
+  .turkey-apply {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 220px;
+    border-radius: 0.75rem;
+    background: var(--tk-red);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    box-shadow: 0 12px 28px rgba(214, 10, 10, 0.35);
+  }
+  .turkey-apply__icon {
+    font-size: 1.6rem;
+  }
+  .turkey-apply__label {
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .turkey-apply__sub {
+    font-family: var(--tk-bn);
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.95;
+    max-width: 8.5rem;
+    line-height: 1.35;
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import { turkeySubs } from "../data/turkey";
+---
+
+<nav
+  class="border-b border-line bg-white"
+  aria-label="Turkey Project sections"
+>
+  <div
+    class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3 md:px-6"
+  >
+    <a
+      href="/turkey-project"
+      class="shrink-0 rounded-md bg-navy px-3 py-2 text-sm font-medium whitespace-nowrap text-white"
+    >
+      Overview
+    </a>
+    {
+      turkeySubs.map((sub) => (
+        <a
+          href={`/turkey-project${sub.href}`}
+          class="shrink-0 rounded-md bg-fog px-3 py-2 text-sm font-medium whitespace-nowrap text-navy hover:bg-line"
+        >
+          {sub.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
