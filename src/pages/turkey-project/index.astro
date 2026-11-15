@@ -145,13 +145,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     </section>
 
     <!-- PROJECT DETAILS -->
-    <section class="turkey-block" id="project-details">
-      <div class="turkey-block__head">
-        <p class="turkey-block__eyebrow">Turkey Project</p>
-        <h2>Turkey Project Details</h2>
-        <p>{turkeyJob.title}</p>
-      </div>
-
+    <section class="turkey-block turkey-block--bare" id="project-details">
       <div class="turkey-cols turkey-cols--flush">
         <div class="turkey-col turkey-col--blue">
           <h3>Job Details</h3>
@@ -716,6 +710,18 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
   @media (min-width: 768px) {
     .turkey-block {
       padding: 1.75rem 1.5rem;
+    }
+  }
+  .turkey-block--bare,
+  .turkey-block.turkey-block--bare {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0 1rem;
+  }
+  @media (min-width: 768px) {
+    .turkey-block.turkey-block--bare {
+      padding: 0 1.5rem;
     }
   }
   .turkey-block__head {
