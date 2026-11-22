@@ -40,28 +40,17 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     <!-- ABOUT + VIDEO -->
     <section class="turkey-mid">
       <article class="turkey-about">
-        <div class="turkey-about__photo">
-          <img
-            src={turkeyAssets.worker}
-            alt="HGT Group factory workers in Türkiye"
-            loading="lazy"
-          />
-        </div>
-        <div class="turkey-about__content">
-          <h2>About {turkeyJob.company}</h2>
-          <p>
-            {turkeyJob.company} is a well-established and reputed company in Türkiye, known for its
-            quality production and professional work environment. They are currently recruiting
-            skilled and motivated workers from Bangladesh for factory jobs in their organization.
-          </p>
-          <div class="turkey-about__foot">
-            <div class="turkey-about__logo" aria-hidden="true">
-              <strong>HGT</strong>
-              <span>Group</span>
-            </div>
-            <p>Build Your Career<br />With HGT Group<br />in Türkiye</p>
-          </div>
-        </div>
+        <video
+          class="turkey-autoplay turkey-about__video"
+          controls
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="/r-video.mp4" type="video/mp4" />
+        </video>
       </article>
 
       <article class="turkey-video" id="work-demo">
@@ -393,7 +382,7 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     padding: 0.5rem 1rem 1.5rem;
     display: grid;
     gap: 1rem;
-    align-items: stretch;
+    align-items: start;
   }
   @media (min-width: 900px) {
     .turkey-mid {
@@ -403,115 +392,21 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     }
   }
 
-  /* About card */
+  /* About card = video only */
   .turkey-about {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
     overflow: hidden;
     border: 1px solid #cfdff3;
     border-radius: 0.9rem;
-    background: linear-gradient(120deg, #e8f1fb 0%, #f4f9ff 55%, #ffffff 100%);
+    background: #001a33;
     box-shadow: 0 10px 28px rgba(0, 71, 149, 0.08);
-    min-height: 300px;
+    line-height: 0;
   }
-  .turkey-about__photo {
-    position: relative;
-    height: 190px;
-    order: 2;
-  }
-  .turkey-about__photo img {
+  .turkey-about__video {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
-  }
-  .turkey-about__content {
-    position: relative;
-    z-index: 1;
-    padding: 1.25rem 1.25rem 0.5rem;
-  }
-  .turkey-about__content h2 {
-    margin: 0;
-    color: var(--tk-blue);
-    font-size: clamp(1.5rem, 2.6vw, 2rem);
-    font-weight: 800;
-    line-height: 1.15;
-  }
-  .turkey-about__content > p {
-    margin: 0.75rem 0 0;
-    color: #334155;
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-  .turkey-about__foot {
-    margin-top: 1.1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-  .turkey-about__logo {
-    flex-shrink: 0;
-    width: 4.25rem;
-    height: 4.25rem;
-    border-radius: 0.4rem;
-    background: var(--tk-blue);
-    color: #fff;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    line-height: 1;
-    box-shadow: 0 8px 18px rgba(0, 71, 149, 0.25);
-  }
-  .turkey-about__logo strong {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-  }
-  .turkey-about__logo span {
-    margin-top: 0.15rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .turkey-about__foot p {
-    margin: 0;
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: var(--tk-blue);
-    line-height: 1.4;
-  }
-  @media (min-width: 640px) {
-    .turkey-about {
-      display: block;
-      min-height: 310px;
-    }
-    .turkey-about__photo {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 46%;
-      height: auto;
-      z-index: 0;
-    }
-    .turkey-about__photo img {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 38%);
-    }
-    .turkey-about__content {
-      width: 58%;
-      padding: 1.5rem 0 1.5rem 1.5rem;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-    }
-    .turkey-about__foot {
-      margin-top: auto;
-      padding-top: 1rem;
-    }
+    height: auto;
+    vertical-align: top;
+    background: #001a33;
   }
 
   /* Video card */
