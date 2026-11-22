@@ -81,102 +81,98 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
 
     <!-- PROJECT DETAILS -->
     <section class="turkey-block turkey-block--bare" id="project-details">
+      <div class="turkey-bn-head">
+        <h2>{turkeyJob.headingBn}</h2>
+        <p>{turkeyJob.companyBn}</p>
+      </div>
+
       <div class="turkey-cols turkey-cols--flush">
         <div class="turkey-col turkey-col--blue">
-          <h3>Job Details</h3>
+          <h3>{turkeyJob.detailsTitleBn}</h3>
           <ul class="turkey-icon-list">
             <li>
               <span class="turkey-li-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
               </span>
-              <span><strong>Position:</strong> {turkeyJob.position}</span>
+              <span><strong>পদের নাম:</strong> {turkeyJob.position}</span>
             </li>
             <li>
               <span class="turkey-li-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3 3 0 0 1 0 5.72"/></svg>
               </span>
-              <span><strong>Number of Persons:</strong> {turkeyJob.persons}</span>
+              <span><strong>মোট লোক নিয়োগ:</strong> {turkeyJob.persons}</span>
             </li>
             <li>
               <span class="turkey-li-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
               </span>
-              <span><strong>Place of Employment:</strong> {turkeyJob.place}</span>
+              <span><strong>কর্মস্থল:</strong> {turkeyJob.place}</span>
             </li>
             <li>
               <span class="turkey-li-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>
               </span>
-              <span><strong>Monthly Salary:</strong> {turkeyJob.salary}</span>
+              <span><strong>মাসিক বেতন:</strong> {turkeyJob.salary}</span>
             </li>
             <li>
               <span class="turkey-li-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               </span>
-              <span><strong>Duty Hours:</strong> {turkeyJob.dutyHours}</span>
+              <span><strong>কর্মঘণ্টা:</strong> {turkeyJob.dutyHours}</span>
             </li>
             <li>
               <span class="turkey-li-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
               </span>
-              <span><strong>Working Days:</strong> {turkeyJob.workingDays}</span>
+              <span><strong>কর্মদিবস:</strong> {turkeyJob.workingDays}</span>
             </li>
           </ul>
         </div>
 
         <div class="turkey-col turkey-col--green">
-          <h3>Requirements & Criteria</h3>
+          <h3>{turkeyJob.requirementsTitleBn}</h3>
           <ul class="turkey-icon-list">
+            <li>
+              <span class="turkey-li-icon turkey-li-icon--check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.2 2.2 4.8-5"/></svg>
+              </span>
+              <span><strong>শিক্ষাগত যোগ্যতা:</strong> {turkeyJob.education}।</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="turkey-col turkey-col--purple">
+          <h3>{turkeyJob.benefitsTitleBn}</h3>
+          <ul class="turkey-icon-list turkey-icon-list--inline">
             {
-              turkeyJob.requirements.map((item) => (
+              turkeyJob.benefits.map((item) => (
                 <li>
-                  <span class="turkey-li-icon turkey-li-icon--check" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.2 2.2 4.8-5"/></svg>
+                  <span class="turkey-li-icon turkey-li-icon--fill" aria-hidden="true">
+                    {item.label === "ওভারটাইম" && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l2.5 1.5"/><path d="M16 8.5h2M6 15.5h2"/></svg>
+                    )}
+                    {item.label === "খাবার" && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2z"/><path d="M8 13V9a4 4 0 0 1 8 0v4"/><path d="M12 5v2"/></svg>
+                    )}
+                    {item.label === "আবাসন" && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>
+                    )}
+                    {item.label === "যাতায়াত" && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h12a4 4 0 0 0 4-4V9H8l-2 3H4v4z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="15.5" cy="17.5" r="1.5"/><path d="M4 12h3"/></svg>
+                    )}
+                    {item.label === "চিকিৎসা সুবিধা" && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7v5c0 5 3.2 8.4 7.5 9 4.3-.6 7.5-4 7.5-9V7L12 3z"/><path d="M12 9v6M9 12h6"/></svg>
+                    )}
                   </span>
-                  <span>{item}</span>
+                  <span><strong>{item.label}:</strong> {item.value}</span>
                 </li>
               ))
             }
           </ul>
         </div>
-
-        <div class="turkey-col turkey-col--purple">
-          <h3>Other Benefits</h3>
-          <ul class="turkey-icon-list turkey-icon-list--inline">
-            <li>
-              <span class="turkey-li-icon turkey-li-icon--fill" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l2.5 1.5"/><path d="M16 8.5h2M6 15.5h2"/></svg>
-              </span>
-              <span><strong>Overtime:</strong> {turkeyJob.benefits[0].value}</span>
-            </li>
-            <li>
-              <span class="turkey-li-icon turkey-li-icon--fill" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2z"/><path d="M8 13V9a4 4 0 0 1 8 0v4"/><path d="M12 5v2"/></svg>
-              </span>
-              <span><strong>Food:</strong> {turkeyJob.benefits[1].value}</span>
-            </li>
-            <li>
-              <span class="turkey-li-icon turkey-li-icon--fill" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>
-              </span>
-              <span><strong>Accommodation:</strong> {turkeyJob.benefits[2].value}</span>
-            </li>
-            <li>
-              <span class="turkey-li-icon turkey-li-icon--fill" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h12a4 4 0 0 0 4-4V9H8l-2 3H4v4z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="15.5" cy="17.5" r="1.5"/><path d="M4 12h3"/></svg>
-              </span>
-              <span><strong>Transportation:</strong> {turkeyJob.benefits[3].value}</span>
-            </li>
-            <li>
-              <span class="turkey-li-icon turkey-li-icon--fill" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7v5c0 5 3.2 8.4 7.5 9 4.3-.6 7.5-4 7.5-9V7L12 3z"/><path d="M12 9v6M9 12h6"/></svg>
-              </span>
-              <span><strong>Medical Facilities:</strong> {turkeyJob.benefits[4].value}</span>
-            </li>
-          </ul>
-        </div>
       </div>
 
+      <p class="turkey-special">{turkeyJob.specialBn}</p>
     </section>
 
     <!-- CIRCULAR + PROCESS IMAGES -->
@@ -469,6 +465,40 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     background: #001a33;
   }
 
+  .turkey-bn-head {
+    max-width: none;
+    margin: 0 0 1rem;
+    text-align: center;
+    font-family: var(--tk-bn);
+  }
+  .turkey-bn-head h2 {
+    margin: 0;
+    color: var(--tk-blue);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    font-weight: 800;
+  }
+  .turkey-bn-head p {
+    margin: 0.35rem 0 0;
+    color: #334155;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .turkey-special {
+    margin: 1rem 0 0;
+    padding: 0.9rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #cfe0f5;
+    background: #eef5ff;
+    color: var(--tk-blue);
+    font-family: var(--tk-bn);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+  .turkey-col h3,
+  .turkey-col li {
+    font-family: var(--tk-bn);
+  }
   .turkey-cols {
     max-width: 72rem;
     margin: 0 auto;
