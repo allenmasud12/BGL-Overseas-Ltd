@@ -30,10 +30,12 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
         alt="Turkey flag"
         class="turkey-hero__flag"
       />
-      <div class="turkey-hero__copy">
-        <p>সরকার অনুমোদিত রিক্রুটিং এজেন্সি থেকে</p>
-        <p>স্বপ্নের দেশ তুরস্কে</p>
-        <p>HGT কোম্পানিতে ওয়ার্ক পারমিট ভিসা।</p>
+      <div class="turkey-hero__content">
+        <div class="turkey-hero__copy">
+          <p>সরকার অনুমোদিত রিক্রুটিং এজেন্সি থেকে</p>
+          <p>স্বপ্নের দেশ তুরস্কে</p>
+          <p>HGT কোম্পানিতে ওয়ার্ক পারমিট ভিসা।</p>
+        </div>
         <div class="turkey-hero__actions">
           <a href="#project-details" class="turkey-btn turkey-btn--ghost">View Details</a>
           <a href={wa} target="_blank" rel="noopener noreferrer" class="turkey-btn turkey-btn--green"
@@ -303,13 +305,19 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35));
     pointer-events: none;
   }
-  .turkey-hero__copy {
+  .turkey-hero__content {
     position: absolute;
     left: clamp(0.75rem, 3.5vw, 2.5rem);
     top: 50%;
     transform: translateY(-50%);
     z-index: 2;
     max-width: calc(100% - 28%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .turkey-hero__copy {
     color: #fff;
     font-family: var(--tk-bn);
     line-height: normal;
@@ -329,7 +337,6 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     margin-top: 0.15em;
   }
   .turkey-hero__actions {
-    margin-top: 0.85rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
@@ -339,8 +346,8 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
     align-items: center;
     justify-content: center;
     border-radius: 0.45rem;
-    padding: 0.7rem 1.15rem;
-    font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+    padding: 0.8rem 1.35rem;
+    font-size: clamp(0.88rem, 1.6vw, 1.05rem);
     font-weight: 700;
     text-decoration: none;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
@@ -967,7 +974,66 @@ const wa = `https://wa.me/${turkeyJob.whatsapp.replace(/\D/g, "")}`;
       box-sizing: border-box;
     }
 
-    .turkey-hero,
+    .turkey-hero {
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      border-radius: 8px !important;
+    }
+    .turkey-hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 70% center;
+    }
+    .turkey-hero__flag {
+      top: 10%;
+      transform: none;
+      height: 38%;
+      max-width: 26%;
+    }
+    .turkey-hero__content {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      max-width: 86%;
+      margin: 0.55rem 0.45rem;
+      gap: 0.5rem;
+    }
+    .turkey-hero__copy {
+      padding: 0.7rem 0.75rem;
+      border-radius: 0.5rem;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 40, 100, 0.82) 0%,
+        rgba(0, 55, 130, 0.72) 70%,
+        rgba(0, 55, 130, 0.2) 100%
+      );
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.55),
+        0 0 1px rgba(0, 0, 0, 0.8);
+    }
+    .turkey-hero__copy p {
+      font-size: clamp(0.86rem, 3.7vw, 1.05rem);
+      line-height: 1.35;
+      font-weight: 800;
+      -webkit-text-stroke: 0.2px rgba(0, 0, 0, 0.25);
+    }
+    .turkey-hero__actions {
+      gap: 0.4rem;
+      padding-left: 0.1rem;
+    }
+    .turkey-btn {
+      padding: 0.7rem 1.1rem;
+      font-size: 0.9rem;
+      border-radius: 0.4rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
     .turkey-about,
     .turkey-video,
     .turkey-col,
