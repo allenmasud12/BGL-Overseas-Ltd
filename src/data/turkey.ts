@@ -6,12 +6,10 @@ export type TurkeySubLink = {
 
 export const turkeyAssets = {
   circular: "/images/turky_doc/Bengali Turkey Work Permit Recruitment Poster.png",
-  process: "/images/turky_doc/work_proccess.jpg",
+  process: "/images/turky_doc/Documents-Flayer.jpg",
   demoVideo: "/images/turky_doc/work_demo_video.mp4",
   hero: "/images/turky_doc/Background Image.jpg",
   heroFlag: "/images/turky_doc/Turkey Flag.png",
-  maiden: "/images/turky_doc/maiden-tower.jpg",
-  factory: "/images/turky_doc/factory-worker.jpg",
   worker: "/images/turky_doc/worker.png",
 };
 
