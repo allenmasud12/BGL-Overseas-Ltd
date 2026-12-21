@@ -7,8 +7,6 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/companies", label: "Companies" },
   { href: "/services", label: "Services" },
-  { href: "/turkey-project", label: "Turkey Work Permit" },
-  { href: "/moldova-project", label: "Moldova Project" },
   { href: "/team", label: "Team" },
   { href: "/clients", label: "Clients" },
   { href: "/gallery", label: "Gallery" },
@@ -16,10 +14,17 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
+const permitLinks = [
+  { href: "/turkey-project", label: "Turkey Work Permit" },
+  { href: "/moldova-project", label: "Moldova Project" },
+];
+
 function isActive(href: string) {
   if (href === "/") return path === "/";
   return path === href || path.startsWith(`${href}/`);
 }
+
+const permitActive = permitLinks.some((link) => isActive(link.href));
 ---
 
 <header
@@ -48,7 +53,79 @@ function isActive(href: string) {
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
       {
-        links.map((link) => (
+        links.slice(0, 3).map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "rounded-md px-3 py-2 text-sm font-medium transition",
+              isActive(link.href)
+                ? "bg-fog text-navy"
+                : "text-muted hover:bg-fog hover:text-navy",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      <div class="group relative" id="work-permit-group">
+        <button
+          type="button"
+          class:list={[
+            "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition",
+            permitActive
+              ? "bg-fog text-navy"
+              : "text-muted hover:bg-fog hover:text-navy",
+          ]}
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="work-permit-menu"
+          id="work-permit-toggle"
+        >
+          Work Permit
+          <svg
+            class="h-3.5 w-3.5 transition group-hover:rotate-180 group-[.is-open]:rotate-180"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 7.5L10 12.5L15 7.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <div
+          id="work-permit-menu"
+          class="invisible absolute left-0 top-full z-50 min-w-[220px] pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-[.is-open]:visible group-[.is-open]:opacity-100"
+          role="menu"
+          aria-label="Work Permit"
+        >
+          <div class="rounded-md border border-line bg-white py-1 shadow-lg">
+            {
+              permitLinks.map((link) => (
+                <a
+                  href={link.href}
+                  role="menuitem"
+                  class:list={[
+                    "block px-3.5 py-2 text-sm font-medium transition",
+                    isActive(link.href)
+                      ? "bg-fog text-navy"
+                      : "text-muted hover:bg-fog hover:text-navy",
+                  ]}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      {
+        links.slice(3).map((link) => (
           <a
             href={link.href}
             class:list={[
@@ -93,7 +170,63 @@ function isActive(href: string) {
   <div id="mobile-nav" class="hidden border-t border-line bg-white lg:hidden">
     <nav class="mx-auto flex max-w-6xl flex-col px-4 py-3" aria-label="Mobile">
       {
-        links.map((link) => (
+        links.slice(0, 3).map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "rounded-md px-3 py-3 text-base font-medium",
+              isActive(link.href) ? "bg-fog text-navy" : "text-ink",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      <button
+        type="button"
+        id="mobile-permit-toggle"
+        class:list={[
+          "flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-base font-medium",
+          permitActive ? "bg-fog text-navy" : "text-ink",
+        ]}
+        aria-expanded="false"
+        aria-controls="mobile-permit-menu"
+      >
+        Work Permit
+        <svg
+          id="mobile-permit-chevron"
+          class="h-4 w-4 transition"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 7.5L10 12.5L15 7.5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <div id="mobile-permit-menu" class="hidden flex-col pb-1">
+        {
+          permitLinks.map((link) => (
+            <a
+              href={link.href}
+              class:list={[
+                "rounded-md py-2.5 pl-6 pr-3 text-sm font-medium",
+                isActive(link.href) ? "bg-fog text-navy" : "text-ink",
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      {
+        links.slice(3).map((link) => (
           <a
             href={link.href}
             class:list={[
@@ -118,16 +251,55 @@ function isActive(href: string) {
 <script>
   const toggle = document.getElementById("nav-toggle");
   const panel = document.getElementById("mobile-nav");
+  const permitToggle = document.getElementById("mobile-permit-toggle");
+  const permitMenu = document.getElementById("mobile-permit-menu");
+  const permitChevron = document.getElementById("mobile-permit-chevron");
+  const desktopGroup = document.getElementById("work-permit-group");
+  const desktopToggle = document.getElementById("work-permit-toggle");
 
   const setOpen = (open: boolean) => {
     panel?.classList.toggle("hidden", !open);
     toggle?.setAttribute("aria-expanded", String(open));
     toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (!open) setPermitOpen(false);
+  };
+
+  const setPermitOpen = (open: boolean) => {
+    permitMenu?.classList.toggle("hidden", !open);
+    permitMenu?.classList.toggle("flex", open);
+    permitToggle?.setAttribute("aria-expanded", String(open));
+    permitChevron?.classList.toggle("rotate-180", open);
+  };
+
+  const setDesktopPermitOpen = (open: boolean) => {
+    desktopGroup?.classList.toggle("is-open", open);
+    desktopToggle?.setAttribute("aria-expanded", String(open));
   };
 
   toggle?.addEventListener("click", () => {
     const open = panel?.classList.contains("hidden");
     setOpen(Boolean(open));
+  });
+
+  permitToggle?.addEventListener("click", () => {
+    const open = permitMenu?.classList.contains("hidden");
+    setPermitOpen(Boolean(open));
+  });
+
+  desktopToggle?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = !desktopGroup?.classList.contains("is-open");
+    setDesktopPermitOpen(open);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!desktopGroup?.contains(event.target as Node)) {
+      setDesktopPermitOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setDesktopPermitOpen(false);
   });
 
   panel?.querySelectorAll("a").forEach((link) => {
