@@ -1,0 +1,726 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { moldovaAssets, moldovaJob } from "../data/moldova";
+import { site } from "../data/contacts";
+
+const wa = `https://wa.me/${moldovaJob.contacts[0].phone.replace(/\D/g, "")}`;
+const bnNums = ["১", "২", "৩", "৪", "৫"];
+---
+
+<BaseLayout
+  title="Moldova Project"
+  description="বাংলাদেশ থেকে জনবল নিয়োগ — ALFA NISTRU S.A, মলদোভা। ফুড প্যাকেজিং ওয়ার্কার, ৫০০ ইউরো।"
+  image={moldovaAssets.banner}
+>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap"
+  />
+
+  <div class="md-page">
+    <section class="md-hero" id="top">
+      <div class="md-flag" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="md-hero__kicker">সরকার অনুমোদিত রিক্রুটিং এজেন্সি থেকে</p>
+      <p class="md-hero__place">ইউরোপের দেশ মলদোভায়</p>
+      <h1>ALFA NISTRU S.A কোম্পানিতে ফুড প্যাকেজিং ওয়ার্কার পদে নিয়োগ!</h1>
+      <div class="md-hero__actions">
+        <a href="#details" class="md-btn md-btn--white">View Details</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="md-btn md-btn--green">WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="md-stats" aria-label="মূল তথ্য">
+      {
+        moldovaJob.stats.map((item) => (
+          <article class="md-stat">
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="md-intro" id="details">
+      <h2>বাংলাদেশ থেকে জনবল নিয়োগ</h2>
+      <p>ALFA NISTRU S.A – মলদোভা (Moldova)</p>
+    </section>
+
+    <section class="md-cards">
+      <article class="md-card">
+        <h3 class="md-card__head md-card__head--blue">পদের নাম ও নিয়োগের বিবরণ</h3>
+        <ul class="md-list">
+          {
+            moldovaJob.details.map((item) => (
+              <li>
+                <span class="md-ico md-ico--blue" aria-hidden="true">
+                  {item.icon === "briefcase" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+                  )}
+                  {item.icon === "factory" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V10l6 4V10l6 4V8l6 3v10H3z"/><path d="M7 21v-4M12 21v-4M17 21v-4"/></svg>
+                  )}
+                  {item.icon === "building" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg>
+                  )}
+                  {item.icon === "users" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a3 3 0 0 1 0 5.72"/></svg>
+                  )}
+                  {item.icon === "pin" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  )}
+                  {item.icon === "money" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                  )}
+                  {item.icon === "clock" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  )}
+                </span>
+                <span>
+                  <strong>{item.label}:</strong>{" "}
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">{item.value}</a>
+                  ) : (
+                    item.value
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="md-card">
+        <h3 class="md-card__head md-card__head--green">যোগ্যতা ও শর্তাবলি</h3>
+        <ul class="md-list">
+          {
+            moldovaJob.requirements.map((item) => (
+              <li>
+                <span class="md-ico md-ico--check" aria-hidden="true">✓</span>
+                <span><strong>{item.label}:</strong> {item.value}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="md-card">
+        <h3 class="md-card__head md-card__head--purple">সুযোগ-সুবিধাসমূহ</h3>
+        <ul class="md-list">
+          {
+            moldovaJob.benefits.map((item) => (
+              <li>
+                <span class="md-ico md-ico--purple" aria-hidden="true">
+                  {item.label === "ওভারটাইম" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  )}
+                  {item.label === "খাবার" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2z"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                  )}
+                  {item.label === "আবাসন" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+                  )}
+                </span>
+                <span><strong>{item.label}:</strong> {item.value}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </section>
+
+    <p class="md-special">{moldovaJob.special}</p>
+
+    <section class="md-section">
+      <h2>প্রয়োজনীয় কাগজপত্র</h2>
+      <p class="md-lead">ফাইল প্রসেসিংয়ের জন্য বিজিএল ওভারসিজ লিমিটেডের কাছে জমা দিতে হবে</p>
+      <div class="md-docs">
+        {
+          moldovaJob.documents.map((doc, i) => (
+            <article class="md-doc">
+              <span>{bnNums[i]}</span>
+              <p>{doc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="md-note">
+      <h2>ফাইল ওপেনিং ও নিরাপত্তা জামানত</h2>
+      {moldovaJob.deposit.map((p) => <p>{p}</p>)}
+    </section>
+
+    <section class="md-section">
+      <h2>ভিসা প্রসেসিং ও নির্ধারিত সময়সীমা</h2>
+      <p class="md-lead">পাসপোর্ট জমা দেওয়া থেকে ফ্লাইট পর্যন্ত সম্পূর্ণ কার্যক্রম</p>
+      <div class="md-timeline">
+        {
+          moldovaJob.timeline.map((item) => (
+            <article class="md-step">
+              <span class="md-step__days">{item.days}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="md-totalbar">সর্বমোট প্রসেসিং সময়সীমা: ৪৫ কর্মদিবস</p>
+    </section>
+
+    <section class="md-section">
+      <h2>পেমেন্টের বিবরণ ও পরিশোধের নিয়মাবলি</h2>
+      <p class="md-lead">ভিসা, বিমান টিকিট ও ম্যানপাওয়ারসহ সর্বমোট খরচ ১০,৫০,০০০ (দশ লক্ষ পঞ্চাশ হাজার) টাকা মাত্র</p>
+      <div class="md-table-wrap">
+        <table class="md-table">
+          <thead>
+            <tr>
+              <th>ক্রঃ</th>
+              <th>পেমেন্টের ধাপ</th>
+              <th>টাকার পরিমাণ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              moldovaJob.payments.map((row) => (
+                <tr class:list={[{ "is-total": row.total }]}>
+                  <td>{row.step}</td>
+                  <td>{row.label}</td>
+                  <td>{row.amount}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="md-section" id="visas">
+      <h2>সফলভাবে প্রাপ্ত মলদোভা ই-ভিসা</h2>
+      <p class="md-lead">আমাদের মাধ্যমে কর্মীদের ইস্যু হওয়া ভিসার কপি (নভেম্বর ২০২৬)</p>
+      <div class="md-visas">
+        {
+          moldovaAssets.visas.map((src, i) => (
+            <button type="button" class="md-visa" data-visa={src} aria-label={`ই-ভিসা কপি ${bnNums[i]} বড় করে দেখুন`}>
+              <img src={src} alt={`মলদোভা ই-ভিসা কপি ${bnNums[i]}`} loading="lazy" />
+              <span>ই-ভিসা কপি {bnNums[i]}</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="md-privacy">কর্মীদের গোপনীয়তা রক্ষায় নাম, পাসপোর্ট নম্বর ও ছবি ঝাপসা করা হয়েছে। ছবিতে চাপ দিলে বড় করে দেখা যাবে।</p>
+    </section>
+
+    <section class="md-poster">
+      <img src={moldovaAssets.banner} alt="মলদোভা — ALFA NISTRU S.A কোম্পানিতে ফুড প্যাকেজিং ওয়ার্কার পদে নিয়োগ" loading="lazy" />
+    </section>
+
+    <section class="md-contact">
+      <h2>যোগাযোগ করুন</h2>
+      <p>বিস্তারিত জানতে, অথবা আবেদন করতে আজই আমাদের সাথে যোগাযোগ করুন।</p>
+      <ul>
+        {
+          moldovaJob.contacts.map((c) => (
+            <li>
+              <span class="md-contact__ico" aria-hidden="true">📞</span>
+              <div>
+                <small>{c.name}</small>
+                <a href={`https://wa.me/${c.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">{c.display}</a>
+              </div>
+            </li>
+          ))
+        }
+        <li>
+          <span class="md-contact__ico" aria-hidden="true">✉</span>
+          <div>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+        </li>
+        <li>
+          <span class="md-contact__ico" aria-hidden="true">🌐</span>
+          <div>
+            <a href={site.website} target="_blank" rel="noopener noreferrer">www.bgloverseasltd.com</a>
+          </div>
+        </li>
+        <li>
+          <span class="md-contact__ico" aria-hidden="true">📍</span>
+          <div>{moldovaJob.address}</div>
+        </li>
+      </ul>
+    </section>
+
+    <a class="md-apply" href="/contact">
+      <strong>Apply Now</strong>
+      <span>আপনার উজ্জ্বল ভবিষ্যৎ এখনই শুরু করুন</span>
+    </a>
+
+    <div class="md-close">
+      <p>বিজিএল ওভারসিজ লিমিটেডের সাথে আপনাদের ভিসার যাত্রা শুভ হোক!</p>
+      <p>স্বচ্ছ প্রক্রিয়া, নিরাপদ জামানত ও নির্ধারিত সময়ে সেবা — আপনার স্বপ্নের মলদোভা যাত্রার প্রতিটি ধাপে আমরা আছি আপনার পাশে।</p>
+      <p class="md-close__brand">আস্থা ও বিশ্বস্ততায় — বিজিএল ওভারসিজ লিমিটেড (RL-2017)</p>
+    </div>
+  </div>
+
+  <dialog class="md-lightbox" id="md-lightbox">
+    <button type="button" class="md-lightbox__close" aria-label="বন্ধ করুন">×</button>
+    <img alt="মলদোভা ই-ভিসা" />
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById("md-lightbox") as HTMLDialogElement | null;
+  const img = dialog?.querySelector("img");
+  document.querySelectorAll<HTMLButtonElement>("[data-visa]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!dialog || !img) return;
+      img.src = btn.dataset.visa || "";
+      dialog.showModal();
+    });
+  });
+  dialog?.querySelector(".md-lightbox__close")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
+<style is:global>
+  .md-page {
+    --md-blue: #0b4ea2;
+    --md-navy: #083a7a;
+    --md-green: #1f9d4a;
+    --md-purple: #6d28d9;
+    --md-bn: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+    background: #f3f6fb;
+    color: #1e293b;
+    font-family: var(--md-bn);
+    padding: 1rem 1rem 2.5rem;
+  }
+  .md-hero,
+  .md-stats,
+  .md-intro,
+  .md-cards,
+  .md-special,
+  .md-section,
+  .md-note,
+  .md-poster,
+  .md-contact,
+  .md-apply,
+  .md-close {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .md-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    background: linear-gradient(160deg, #0d4ea3 0%, #08356f 100%);
+    color: #fff;
+    padding: 1.4rem 1.25rem 1.5rem;
+  }
+  .md-flag {
+    display: flex;
+    width: 4.4rem;
+    height: 2.7rem;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    margin-bottom: 1rem;
+  }
+  .md-flag span { flex: 1; }
+  .md-flag span:nth-child(1) { background: #0033a0; }
+  .md-flag span:nth-child(2) { background: #ffd100; }
+  .md-flag span:nth-child(3) { background: #c8102e; }
+  .md-hero__kicker {
+    margin: 0;
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    font-weight: 700;
+  }
+  .md-hero__place {
+    margin: 0.35rem 0 0;
+    color: #ffe082;
+    font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+    font-weight: 800;
+  }
+  .md-hero h1 {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.15rem, 2.8vw, 1.85rem);
+    line-height: 1.35;
+    font-weight: 800;
+    max-width: 40rem;
+  }
+  .md-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.1rem;
+  }
+  .md-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55rem;
+    padding: 0.7rem 1.2rem;
+    font-weight: 800;
+    text-decoration: none;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .md-btn--white { background: #fff; color: var(--md-blue); }
+  .md-btn--green { background: var(--md-green); color: #fff; }
+
+  .md-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .md-stat {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    padding: 1rem 0.8rem;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(8, 58, 122, 0.05);
+  }
+  .md-stat strong {
+    display: block;
+    color: var(--md-blue);
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .md-stat span {
+    display: block;
+    margin-top: 0.25rem;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .md-intro { text-align: center; margin-top: 1.75rem; }
+  .md-intro h2,
+  .md-section h2 {
+    margin: 0;
+    color: var(--md-blue);
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    font-weight: 800;
+  }
+  .md-intro p {
+    margin: 0.4rem 0 0;
+    color: #475569;
+    font-weight: 700;
+  }
+
+  .md-cards {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+  }
+  .md-card {
+    background: #fff;
+    border-radius: 0.95rem;
+    overflow: hidden;
+    border: 1px solid #e6edf5;
+    box-shadow: 0 8px 22px rgba(8, 58, 122, 0.05);
+  }
+  .md-card__head {
+    margin: 0;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 0.85rem 1rem;
+  }
+  .md-card__head--blue { background: var(--md-blue); }
+  .md-card__head--green { background: var(--md-green); }
+  .md-card__head--purple { background: var(--md-purple); }
+  .md-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.7rem 0.9rem 0.95rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .md-list li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .md-list a { color: var(--md-blue); font-weight: 700; }
+  .md-ico {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+  }
+  .md-ico svg { width: 1.05rem; height: 1.05rem; }
+  .md-ico--blue { background: #e8f1fb; color: var(--md-blue); }
+  .md-ico--check { background: #e7f7ee; color: var(--md-green); font-weight: 800; }
+  .md-ico--purple { background: var(--md-purple); color: #fff; }
+
+  .md-special {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 0.9rem;
+    border: 1px solid #f0d48a;
+    background: #fff8e8;
+    color: #3f3a2a;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .md-section { margin-top: 1.8rem; text-align: center; }
+  .md-lead {
+    margin: 0.45rem auto 0;
+    max-width: 40rem;
+    color: #475569;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .md-docs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .md-doc {
+    background: #fff;
+    border: 1px solid #e6edf5;
+    border-radius: 0.9rem;
+    padding: 1rem 0.7rem;
+  }
+  .md-doc span {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin: 0 auto 0.45rem;
+    border-radius: 999px;
+    background: var(--md-blue);
+    color: #fff;
+    font-weight: 800;
+  }
+  .md-doc p { margin: 0; font-weight: 700; }
+
+  .md-note {
+    margin-top: 1rem;
+    background: #fff;
+    border: 1px solid #e6edf5;
+    border-radius: 0.95rem;
+    padding: 1.1rem 1.15rem;
+    text-align: left;
+  }
+  .md-note h2 {
+    margin: 0 0 0.55rem;
+    color: var(--md-blue);
+    font-size: 1.2rem;
+  }
+  .md-note p {
+    margin: 0.45rem 0 0;
+    line-height: 1.6;
+    color: #334155;
+  }
+
+  .md-timeline {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    text-align: left;
+  }
+  .md-step {
+    background: #fff;
+    border-radius: 0.9rem;
+    border: 1px solid #e6edf5;
+    border-top: 4px solid var(--md-blue);
+    padding: 0.9rem 1rem 1rem;
+  }
+  .md-step__days {
+    display: inline-block;
+    background: #e8f1fb;
+    color: var(--md-blue);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .md-step h3 { margin: 0.45rem 0 0; font-size: 1.05rem; }
+  .md-step p { margin: 0.3rem 0 0; color: #475569; line-height: 1.5; }
+  .md-totalbar {
+    margin: 0.9rem 0 0;
+    background: #e8f1fb;
+    color: var(--md-blue);
+    border-radius: 0.7rem;
+    padding: 0.75rem;
+    font-weight: 800;
+  }
+
+  .md-table-wrap {
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    border: 1px solid #dbe7f5;
+    background: #fff;
+  }
+  .md-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+  }
+  .md-table th {
+    background: var(--md-blue);
+    color: #fff;
+    padding: 0.75rem 0.7rem;
+    font-weight: 800;
+  }
+  .md-table td {
+    padding: 0.7rem;
+    border-top: 1px solid #e8eef6;
+  }
+  .md-table td:last-child,
+  .md-table th:last-child { text-align: right; white-space: nowrap; }
+  .md-table tr.is-total td {
+    background: #eef5ff;
+    color: var(--md-blue);
+    font-weight: 800;
+  }
+
+  .md-visas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .md-visa {
+    border: 1px solid #e6edf5;
+    background: #fff;
+    border-radius: 0.9rem;
+    padding: 0.55rem 0.55rem 0.7rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .md-visa img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.45rem;
+  }
+  .md-visa span {
+    display: block;
+    margin-top: 0.45rem;
+    color: var(--md-blue);
+    font-weight: 800;
+  }
+  .md-privacy {
+    margin: 0.8rem auto 0;
+    max-width: 40rem;
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .md-poster { margin-top: 1.4rem; }
+  .md-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.9rem;
+  }
+
+  .md-contact {
+    margin-top: 1.2rem;
+    background: #fff;
+    border: 1px solid #e6edf5;
+    border-radius: 0.95rem;
+    padding: 1.15rem 1.1rem;
+  }
+  .md-contact h2 {
+    margin: 0;
+    color: var(--md-blue);
+    font-size: 1.45rem;
+  }
+  .md-contact > p { margin: 0.4rem 0 0.8rem; color: #64748b; }
+  .md-contact ul { list-style: none; margin: 0; padding: 0; }
+  .md-contact li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    padding: 0.7rem 0;
+    border-top: 1px solid #eef2f7;
+  }
+  .md-contact__ico {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .md-contact small { display: block; color: #64748b; font-weight: 600; }
+  .md-contact a { color: #0f172a; font-weight: 800; text-decoration: none; }
+
+  .md-apply {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    background: var(--md-green);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.9rem;
+    padding: 1.05rem 1rem;
+    text-align: center;
+  }
+  .md-apply strong { font-size: 1.35rem; font-family: "Plus Jakarta Sans", sans-serif; }
+  .md-apply span { margin-top: 0.2rem; font-weight: 600; }
+
+  .md-close {
+    margin-top: 1.2rem;
+    text-align: center;
+    color: #475569;
+    line-height: 1.55;
+  }
+  .md-close p { margin: 0.35rem 0 0; }
+  .md-close__brand { color: var(--md-blue); font-weight: 800; }
+
+  .md-lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: min(92vw, 720px);
+  }
+  .md-lightbox::backdrop { background: rgba(8, 20, 40, 0.78); }
+  .md-lightbox img { display: block; width: 100%; height: auto; border-radius: 0.6rem; background: #fff; }
+  .md-lightbox__close {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+
+  @media (min-width: 800px) {
+    .md-page { padding: 1.5rem 1.5rem 3rem; }
+    .md-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .md-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    .md-docs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .md-visas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .md-hero { padding: 2rem 2rem 2.1rem; }
+  }
+  @media (max-width: 639px) {
+    .md-page { padding: 8px; }
+    .md-hero, .md-stat, .md-card, .md-doc, .md-note, .md-step, .md-table-wrap, .md-visa, .md-poster img, .md-contact, .md-apply, .md-special {
+      border-radius: 8px;
+    }
+  }
+</style>
